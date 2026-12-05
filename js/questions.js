@@ -1,20 +1,3 @@
-/*
-  ARQUIVO: questions.js
-  FUNÇÃO: guardar as quatro fases e 24 perguntas de Matemática.
-
-  [PODE MODIFICAR]
-  - nome e ano: nome exibido da fase e ano escolar.
-  - ceu, ceu2 e chao: cores do cenário (use códigos hexadecimais).
-  - q: enunciado; a: alternativas; correct: índice da resposta certa (0=A, 1=B, 2=C, 3=D).
-  - hint: dica opcional que o jogador pode solicitar por 50 pontos.
-  - macete: orientação exibida quando o jogador erra ou o tempo termina. Não deve conter a resposta.
-  - difficulty: use somente FÁCIL ou DIFÍCIL.
-
-  [NÃO MODIFICAR SEM ORIENTAÇÃO]
-  Preserve os nomes dos campos e mantenha 6 perguntas em cada fase.
-  O jogo embaralha a ordem das perguntas e das alternativas automaticamente.
-*/
-
 const fases = [
   {
     nome: "Floresta dos Números", ano: "6º ANO",

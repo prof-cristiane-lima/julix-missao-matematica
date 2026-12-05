@@ -1,42 +1,30 @@
-/*
-  ARQUIVO: game.js
-  FUNÇÃO: controlar o jogo: telas, personagem, colisões, perguntas, pontuação e ranking.
-
-  LEGENDA:
-  [NÃO MODIFICAR] lógica central; preserve funções, nomes de variáveis e IDs usados no HTML.
-  [AJUSTE COM ORIENTAÇÃO] parâmetros de movimento e regras abaixo. Teste após qualquer mudança.
-  [ÁREA VISUAL] desenho do cenário no Canvas; mudanças aqui exigem cuidado.
-
-  Para começar, os alunos devem testar o jogo sem alterar este arquivo.
-*/
-
 const $ = (id) => document.getElementById(id);
 const canvas = $("game-canvas");
 const ctx = canvas.getContext("2d");
 // Músicas de cada fase
 const musicas = [
-  "floresta.mp3",
-  "laboratorio.mp3",
-  "cidade.mp3",
-  "castelo.mp3"
+  "assets/audio/floresta.mp3",
+  "assets/audio/laboratorio.mp3",
+  "assets/audio/cidade.mp3",
+  "assets/audio/castelo.mp3"
 ];
 
 const musicaFundo = new Audio();
 musicaFundo.loop = true;
 musicaFundo.volume = 0.25;
 
-const musicaInicial = new Audio("musica-inicial.mp3");
+const musicaInicial = new Audio("assets/audio/musica-inicial.mp3");
 musicaInicial.loop = true;
 musicaInicial.volume = 0.25;
 
-const somMoeda = new Audio("moeda.wav");
+const somMoeda = new Audio("assets/audio/moeda.wav");
 somMoeda.preload = "auto";
 somMoeda.volume = 0.40;
 
-const somCaixa = new Audio("caixa-pergunta.wav");
+const somCaixa = new Audio("assets/audio/caixa-pergunta.wav");
 somCaixa.volume = 0.30;
-const somRespostaErrada = new Audio("resposta-errada.mp3");
-const somSemVidas = new Audio("sem-vidas.mp3");
+const somRespostaErrada = new Audio("assets/audio/resposta-errada.mp3");
+const somSemVidas = new Audio("assets/audio/sem-vidas.mp3");
 somSemVidas.volume = 0.80;
 
 function tocarEfeito(som) {
@@ -61,22 +49,17 @@ function tocarMusicaFase() {
   musicaFundo.play().catch(console.warn);
 }
 const fundos = [
-  "floresta.png",
-  "laboratorio.png",
-  "cidade.png",
-  "castelo.png"
+  "assets/img/floresta.png",
+  "assets/img/laboratorio.png",
+  "assets/img/cidade.png",
+  "assets/img/castelo.png"
 ].map(caminho => {
   const imagem = new Image();
   imagem.src = caminho;
   return imagem;
 });
 
-/*
-  [AJUSTE COM ORIENTAÇÃO] CONFIGURAÇÕES DO JOGO
-  Podem ser ajustadas depois que a equipe compreender o funcionamento.
-  Se mudar pontuação, vidas ou custo da dica, revise também as instruções do jogo
-  e converse com o professor. Não altere os nomes destas propriedades.
-*/
+// Regras do jogo
 const REGRAS = {
   pontosRespostaCorreta: 100, // pontos recebidos por resposta correta
   pontosPorMoeda: 10,         // pontos recebidos ao coletar uma moeda
@@ -86,7 +69,7 @@ const REGRAS = {
   segundosPorFase: [30, 30, 60, 60]
 };
 
-/* [AJUSTE COM ORIENTAÇÃO] Velocidade e física do personagem. */
+// Física do personagem
 const MOVIMENTO = {
   velocidade: 260, // velocidade horizontal
   forcaDoPulo: 570, // força do salto
@@ -150,7 +133,7 @@ function limparToques() {
 }
 
 const mascot = new Image();
-mascot.src = "mascot.svg";
+mascot.src = "assets/img/mascot.svg";
 const alturaQuadroJulix = 511;
 const spritesJulix = {
   parado: { arquivo: "julix_idle.png", base: 637 },
@@ -168,11 +151,11 @@ for (const [pose, sprite] of Object.entries(spritesJulix)) {
       retrato.classList.add("julix-retrato");
     });
   }
-  imagem.src = `julix/${sprite.arquivo}`;
+  imagem.src = `assets/img/julix/${sprite.arquivo}`;
   sprite.imagem = imagem;
 }
 
-// [NÃO MODIFICAR SEM ORIENTAÇÃO] Inicializa uma nova partida e zera os dados.
+// Inicializa uma nova partida e zera os dados.
 function iniciarJogo() {
   const nome = $("player-name").value.trim();
   if (nome.length < 2) {
@@ -211,8 +194,8 @@ function embaralhar(lista) {
 }
 
 function carregarFase() {
-    tocarMusicaFase();
-  // [NÃO MODIFICAR] Cada partida recebe uma ordem aleatória das 6 perguntas da fase.
+  tocarMusicaFase();
+  // Cada partida recebe uma ordem aleatória das 6 perguntas da fase.
   perguntasDaFase = embaralhar(fases[faseAtual].perguntas);
   perguntaEmbaralhada = null;
   mundo.camera = 0;
@@ -250,7 +233,7 @@ function atualizarHUD() {
   }).join("");
 }
 
-// [NÃO MODIFICAR SEM ORIENTAÇÃO] Abre a pergunta correspondente ao bloco tocado.
+// Abre a pergunta correspondente ao bloco tocado.
 function abrirPergunta(indice) {
   if (perguntaAberta || mundo.blocos[indice].usado) return;
   limparToques();
@@ -259,7 +242,7 @@ function abrirPergunta(indice) {
   perguntaRespondida = false;
   dicaUsadaNestaPergunta = false;
   const p = perguntasDaFase[perguntaAtual];
-  // [NÃO MODIFICAR] Embaralha as alternativas sem perder a associação com a resposta correta.
+  // Embaralha as alternativas sem perder a associação com a resposta correta.
   const alternativas = embaralhar(p.a.map((texto, indice) => ({ texto, correta: indice === p.correct })));
   perguntaEmbaralhada = { ...p, a: alternativas.map(item => item.texto), correct: alternativas.findIndex(item => item.correta) };
   $("question-stage").textContent = `FASE ${faseAtual+1} • ${fases[faseAtual].ano}`;
@@ -410,7 +393,7 @@ function terminarJogo(completo) {
   }
 }
 
-// [NÃO MODIFICAR] Envia o resultado para o banco de dados Supabase.
+// Envia o resultado para o banco de dados Supabase.
 async function salvarPontuacaoOnline() {
   const status = $(partidaCompleta ? "save-status" : "save-status-over");
   if (ultimaPontuacaoEnviada) return;
@@ -442,7 +425,7 @@ async function salvarPontuacaoOnline() {
   }
 }
 
-// [NÃO MODIFICAR] Consulta e apresenta os resultados do ranking online.
+// Consulta e apresenta os resultados do ranking online.
 async function carregarRanking() {
   if (!$("game-screen").classList.contains("hidden")) {
     musicaFundo.pause();
@@ -485,12 +468,10 @@ function escaparHTML(texto) {
   return String(texto).replace(/[&<>"']/g, letra => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[letra]));
 }
 
-// [ÁREA VISUAL] Esta função desenha céu, plataformas, moedas, blocos e personagem.
-// Para personalizar cores e artes, trabalhe primeiro com o participante de Design.
 function desenhar() {
   const fase = fases[faseAtual];
   const camera = mundo.camera;
-    // Fundo de cada fase
+  // Fundo de cada fase
   const fundo = fundos[faseAtual];
 
   if (fundo && fundo.complete && fundo.naturalWidth > 0) {
@@ -595,7 +576,7 @@ function desenharJulix(p, camera) {
   ctx.restore();
 }
 
-// [NÃO MODIFICAR SEM ORIENTAÇÃO] Física, colisões e detecção dos blocos.
+// Física, colisões e detecção dos blocos.
 function atualizarFisica(delta) {
   const p=mundo.player;
   if (delta <= 0) return;

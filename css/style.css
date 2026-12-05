@@ -1,28 +1,13 @@
-/*
-  ARQUIVO: style.css
-  FUNÇÃO: definir cores, fontes, tamanhos, espaçamentos e aparência das telas.
 
-  [PODE MODIFICAR] Comece pelas variáveis de cor em :root. Depois, personalize
-  os blocos identificados pelos comentários abaixo.
-  [NÃO MODIFICAR SEM ORIENTAÇÃO] Não apague seletores usados no HTML.
-*/
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Press+Start+2P&display=swap');
-/* [PODE MODIFICAR] CORES PRINCIPAIS DO JOGO. Altere os valores hexadecimais. */
 :root{--green:#37ed55;--green-dark:#0d8f3c;--navy:#07162b;--panel:#102746;--yellow:#ffd84a;--white:#f7fbff;--muted:#b7c8dc}
-/* [NÃO MODIFICAR] Ajustes básicos de layout. */
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#123b5b 0,#071426 48%,#030a13 100%);color:var(--white);font-family:Nunito,Arial,sans-serif}
-/* [NÃO MODIFICAR] Mantém a fonte dos campos e botões consistente. */
-button,input{font:inherit}.app-shell{max-width:1200px;margin:auto;padding:18px 24px 12px}.topbar{display:flex;justify-content:space-between;align-items:center;padding:8px 4px 18px;border-bottom:1px solid #ffffff20}.brand{display:flex;align-items:center;gap:12px;letter-spacing:1px}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#65ff69,#079c4b);color:#06251b;font-weight:900;font-size:25px;box-shadow:0 0 20px #26e85b70}.brand strong,.brand small{display:block}.brand strong{font-size:15px}.brand small{font-size:10px;color:var(--green);letter-spacing:2px}.screen{margin:22px 0}.hidden{display:none!important}/* [PODE MODIFICAR] Aparência da tela inicial. Preserve os seletores. */
+button,input{font:inherit}.app-shell{max-width:1200px;margin:auto;padding:18px 24px 12px}.topbar{display:flex;justify-content:space-between;align-items:center;padding:8px 4px 18px;border-bottom:1px solid #ffffff20}.brand{display:flex;align-items:center;gap:12px;letter-spacing:1px}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#65ff69,#079c4b);color:#06251b;font-weight:900;font-size:25px;box-shadow:0 0 20px #26e85b70}.brand strong,.brand small{display:block}.brand strong{font-size:15px}.brand small{font-size:10px;color:var(--green);letter-spacing:2px}.screen{margin:22px 0}.hidden{display:none!important}
 .hero-screen{min-height:600px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:25px;padding:35px 5%;border:1px solid #3bff8b55;border-radius:26px;background:linear-gradient(120deg,#09223b 0%,#0a2b3d 52%,#10213c 100%);overflow:hidden;position:relative;box-shadow:0 20px 60px #0007}.hero-screen:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#55ff8a0c 1px,transparent 1px),linear-gradient(90deg,#55ff8a0c 1px,transparent 1px);background-size:36px 36px;pointer-events:none}.hero-copy,.hero-mascot{position:relative;z-index:1}.eyebrow{color:var(--green);font-size:11px;font-weight:900;letter-spacing:2px}.hero-copy h1{font-family:"Press Start 2P",monospace;font-size:clamp(23px,3.4vw,42px);line-height:1.55;margin:16px 0;color:#fff;text-shadow:3px 4px #0a7c42}.hero-copy h1 span{color:var(--yellow)}.hero-copy>p:not(.eyebrow){max-width:500px;color:#d3e2ef;font-size:17px;line-height:1.55}.hero-copy label{display:block;font-weight:800;margin:25px 0 8px}.hero-copy input{width:min(100%,390px);padding:14px 16px;border:2px solid #4c718e;border-radius:10px;background:#07182b;color:white;outline:none}.hero-copy input:focus{border-color:var(--green)}.primary-button,.secondary-button,.ghost-button,.hint-button{border:0;border-radius:10px;padding:13px 18px;font-weight:900;cursor:pointer;transition:.15s transform,.15s filter}.primary-button{display:block;background:linear-gradient(180deg,#6aff6c,#16bd4a);color:#052316;box-shadow:0 5px 0 #087638;margin-top:14px}.primary-button:hover,.secondary-button:hover,.ghost-button:hover,.hint-button:hover{filter:brightness(1.12);transform:translateY(-1px)}.secondary-button{background:#173a5c;border:1px solid #47789b;color:white;margin-top:12px}.ghost-button{background:#ffffff10;border:1px solid #ffffff35;color:white;padding:10px 14px}.tiny-note{font-size:12px!important;color:#9fb6ca!important;margin-top:18px}.hero-mascot{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:420px}.hero-mascot img{width:min(100%,390px);max-height:430px;object-fit:contain;filter:drop-shadow(0 15px 22px #0008);image-rendering:pixelated}.glow{position:absolute;width:300px;height:300px;border-radius:50%;background:#2dff6640;filter:blur(45px)}.mascot-caption{text-align:center;font-family:"Press Start 2P";color:var(--yellow);font-size:20px;text-shadow:2px 3px #000;margin-top:-8px}.mascot-caption small{display:block;font:700 12px Nunito;color:white;margin-top:9px}
-/* [PODE MODIFICAR COM CUIDADO] Aparência da área do jogo. */
-.game-screen{background:#0c2037;border:1px solid #ffffff25;border-radius:18px;padding:15px}.game-hud{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 5px 14px}.game-hud div{display:flex;flex-direction:column;gap:3px}.game-hud small,.result-stats small{font-size:10px;color:#9db6cc;font-weight:900;letter-spacing:1px}.game-hud strong{font-size:15px}.canvas-wrap{position:relative;border:3px solid #43e95c;border-radius:12px;overflow:hidden;background:#7bd7ff}.canvas-wrap canvas{display:block;width:100%;height:auto;image-rendering:pixelated}.canvas-overlay{position:absolute;inset:0;display:grid;place-items:center;background:#061326bb}.game-help{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap;color:#b8cce0;font-size:12px;padding:12px 3px 0}/* [PODE MODIFICAR] Aparência das telas de ranking e resultados. */
+.game-screen{background:#0c2037;border:1px solid #ffffff25;border-radius:18px;padding:15px}.game-hud{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 5px 14px}.game-hud div{display:flex;flex-direction:column;gap:3px}.game-hud small,.result-stats small{font-size:10px;color:#9db6cc;font-weight:900;letter-spacing:1px}.game-hud strong{font-size:15px}.canvas-wrap{position:relative;border:3px solid #43e95c;border-radius:12px;overflow:hidden;background:#7bd7ff}.canvas-wrap canvas{display:block;width:100%;height:auto;image-rendering:pixelated}.canvas-overlay{position:absolute;inset:0;display:grid;place-items:center;background:#061326bb}.game-help{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap;color:#b8cce0;font-size:12px;padding:12px 3px 0}
 .panel-screen{background:#0e2440;border:1px solid #ffffff26;border-radius:20px;padding:clamp(18px,4vw,38px);min-height:440px}.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:15px}.panel-heading h2,.result-hero h2{font-size:clamp(25px,4vw,38px);margin:5px 0}.muted,.status-line{color:var(--muted)}.table-wrap{overflow-x:auto;margin:22px 0;border:1px solid #ffffff22;border-radius:12px}table{width:100%;border-collapse:collapse;min-width:550px}th,td{text-align:left;padding:13px 15px;border-bottom:1px solid #ffffff15}th{background:#173a5b;color:#9fffae;font-size:12px;text-transform:uppercase}td{font-weight:700}tbody tr:nth-child(1) td:first-child{color:#ffd84a}tbody tr:hover{background:#ffffff09}.result-hero{text-align:center;padding:20px}.result-trophy{font-size:64px}.result-hero h2 span{color:var(--yellow)}.result-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}.result-stats div{background:#071a30;border:1px solid #ffffff1c;border-radius:12px;padding:18px;text-align:center}.result-stats strong{display:block;font-size:28px;color:var(--yellow);margin-top:8px}.result-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.result-actions button{margin-top:8px}
-/* [PODE MODIFICAR] Aparência da janela de perguntas e dicas. */
 .modal{position:fixed;inset:0;z-index:10;background:#020916d9;display:grid;place-items:center;padding:16px}.dialog-card{width:min(100%,600px);background:linear-gradient(145deg,#123454,#0a1c32);border:2px solid #49ec70;border-radius:20px;padding:25px;box-shadow:0 20px 80px #000b}.question-meta{display:flex;justify-content:space-between;gap:10px;color:#8effa3;font-size:11px;font-weight:900;letter-spacing:1px}.question-card h2{font-size:clamp(21px,4vw,30px);line-height:1.3;margin:22px 0}.hint-button{background:#59451b;border:1px solid #e5bd42;color:#fff;width:100%;text-align:left;margin:4px 0 12px}.hint-button small{color:#ffe18a}.hint-box{background:#123e38;border:1px solid #38d88a;border-radius:10px;padding:12px;margin:10px 0;color:#d5ffe5;line-height:1.45}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer-button{background:#173b5c;border:1px solid #5c87a8;border-radius:10px;color:white;padding:14px;text-align:left;font-weight:800;cursor:pointer}.answer-button:hover{background:#20547b}.answer-button:disabled{cursor:default;opacity:.8}.answer-button.correct{background:#12683d;border-color:#57f49b}.answer-button.incorrect{background:#71313b;border-color:#ff7886}.feedback{min-height:25px;font-weight:800;line-height:1.4}.feedback.good{color:#75ffab}.feedback.bad{color:#ff9aa4}footer{text-align:center;color:#6f8ba4;font-size:11px;padding:18px}
-/* [PODE MODIFICAR COM CUIDADO] Regras para telas pequenas/celulares. */
 @media(max-width:760px){.app-shell{padding:12px}.hero-screen{grid-template-columns:1fr;padding:25px 20px}.hero-mascot{min-height:250px}.hero-mascot img{max-height:270px;width:240px}.hero-copy h1{font-size:24px}.result-stats{grid-template-columns:1fr 1fr}.game-hud{display:grid;grid-template-columns:1fr 1fr}.game-hud button{grid-column:span 2}.answers{grid-template-columns:1fr}.panel-heading{align-items:flex-start}.game-help{font-size:10px}}
-
-/* Indicadores de dificuldade e tempo de resposta */
 .question-status{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 4px}
 .difficulty-badge,.question-timer{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:900;letter-spacing:.5px}
 .difficulty-badge.easy{background:#124d36;border:1px solid #49e99a;color:#8dffc0}
@@ -30,7 +15,6 @@ button,input{font:inherit}.app-shell{max-width:1200px;margin:auto;padding:18px 2
 .question-timer{background:#123b5c;border:1px solid #65b9ed;color:#e4f6ff;font-variant-numeric:tabular-nums;min-width:66px}
 .question-timer.urgent{background:#6a202b;border-color:#ff7180;color:#fff;animation:timerPulse .7s infinite alternate}
 @keyframes timerPulse{from{transform:scale(1)}to{transform:scale(1.06)}}
-
 .hero-mascot img.julix-retrato {
   width: min(100%, 366px);
   aspect-ratio: 436 / 511;
@@ -75,12 +59,10 @@ button,input{font:inherit}.app-shell{max-width:1200px;margin:auto;padding:18px 2
 @media (max-width: 760px) {
   .hero-mascot img.julix-retrato { width: min(100%, 230px); }
 }
-
 .controles-toque,
 .orientacao-celular {
   display: none;
 }
-
 @media (any-pointer: coarse) {
   .ajuda-teclado {
     display: none;
@@ -128,7 +110,6 @@ button,input{font:inherit}.app-shell{max-width:1200px;margin:auto;padding:18px 2
     margin: 0;
   }
 }
-
 @media (any-pointer: coarse) and (orientation: portrait) {
   .hero-copy > .orientacao-celular,
   .game-screen > .orientacao-celular {
@@ -145,7 +126,6 @@ button,input{font:inherit}.app-shell{max-width:1200px;margin:auto;padding:18px 2
     overflow-wrap: anywhere;
   }
 }
-
 @media (any-pointer: coarse) and (orientation: landscape) and (max-height: 600px) {
   .app-shell:has(.game-screen:not(.hidden)) {
     padding: 6px 10px;
