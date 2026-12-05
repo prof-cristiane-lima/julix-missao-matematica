@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" shape-rendering="crispEdges">
+<defs>
+ <linearGradient id="fur" x2="0" y2="1"><stop stop-color="#ffb43c"/><stop offset="1" stop-color="#e87519"/></linearGradient>
+ <linearGradient id="shirt" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cfe5df"/></linearGradient>
+</defs>
+<!-- cauda -->
+<path d="M155 190 Q218 196 210 235 Q203 260 174 246 L179 232 Q198 239 198 226 Q196 211 158 214" fill="#f29a2f" stroke="#1d2430" stroke-width="7"/>
+<path d="M190 215l-7 13 16 7 7-13" fill="#222b36"/>
+<!-- ears -->
+<path d="M55 58L38 22 79 39 96 58M145 58l17-36-40 17-17 38" fill="#f39a2f" stroke="#172333" stroke-width="7"/>
+<path d="M55 47l-5-13 20 10M144 47l6-13-20 10" fill="#ffcfaa"/>
+<!-- head -->
+<path d="M45 65Q45 28 99 27Q167 26 181 78L176 137Q160 174 112 175Q63 172 45 132Z" fill="url(#fur)" stroke="#172333" stroke-width="8"/>
+<!-- stripes -->
+<path d="M66 57l20 12-16 13M154 55l-19 14 18 13M54 102l23 7-20 12M169 103l-23 7 20 13" fill="none" stroke="#202a36" stroke-width="10"/>
+<!-- muzzle -->
+<path d="M75 119Q78 98 111 103Q147 98 156 121Q153 154 116 157Q81 154 75 119" fill="#fff0d9" stroke="#172333" stroke-width="6"/>
+<ellipse cx="91" cy="86" rx="19" ry="24" fill="#fff"/><ellipse cx="142" cy="86" rx="19" ry="24" fill="#fff"/>
+<ellipse cx="96" cy="88" rx="9" ry="14" fill="#43c85b"/><ellipse cx="137" cy="88" rx="9" ry="14" fill="#43c85b"/>
+<ellipse cx="98" cy="89" rx="4" ry="9" fill="#111"/><ellipse cx="135" cy="89" rx="4" ry="9" fill="#111"/>
+<circle cx="100" cy="83" r="3" fill="#fff"/><circle cx="138" cy="83" r="3" fill="#fff"/>
+<path d="M106 117Q119 107 132 117Q128 130 118 130Q109 129 106 117" fill="#222"/>
+<path d="M118 130v12m0 0q-12 12-23 0m23 0q12 12 23 0" fill="none" stroke="#172333" stroke-width="4"/>
+<!-- cap -->
+<path d="M45 58Q49 13 111 13Q167 13 177 59L157 68Q108 48 57 72Z" fill="#f6fbff" stroke="#172333" stroke-width="7"/>
+<path d="M45 57Q103 45 176 59Q190 66 174 75Q108 65 50 78Z" fill="#20cf53" stroke="#172333" stroke-width="6"/>
+<path d="M104 27l8 10 8-10 8 11h-32Z" fill="#f5c52d"/>
+<!-- body -->
+<path d="M77 165Q116 151 153 165L169 222Q119 245 65 222Z" fill="url(#shirt)" stroke="#172333" stroke-width="7"/>
+<path d="M91 172l-10 47m60-47 12 47" stroke="#202a36" stroke-width="9"/>
+<path d="M102 184h31l-5 25h-22Z" fill="#21bb50" stroke="#172333" stroke-width="4"/>
+<path d="M110 190l7 6 7-6-7 13Z" fill="#ffd84a"/>
+<!-- arms -->
+<path d="M78 174Q49 169 37 195L22 190Q9 178 19 163Q30 149 48 159L87 159" fill="#f4a13a" stroke="#172333" stroke-width="7"/>
+<path d="M157 174q30-15 43 8l16 1q14 1 12 16-2 12-18 9l-28-10-25 10" fill="#f4a13a" stroke="#172333" stroke-width="7"/>
+<path d="M16 165q-2-19 12-20 8 0 10 9 5-12 13-7 7 5 1 15l-14 18q-13 5-22-15" fill="#fff" stroke="#172333" stroke-width="5"/>
+<!-- legs and boots -->
+<path d="M82 220l-8 34 20 5 15-30m31-4 7 34 20-1-2-37" fill="#f29a31" stroke="#172333" stroke-width="7"/>
+<path d="M67 250q19-7 34 4l-2 15H58q-7-10 9-19m72 1q17-8 29 1l14 12q2 9-10 9h-39Z" fill="#20c94e" stroke="#172333" stroke-width="7"/>
+<!-- stripes body -->
+<path d="M77 185l15 8m-19 13 15 8m69-28-15 8m22 11-17 8" stroke="#202a36" stroke-width="7"/>
+<text x="119" y="239" font-family="Arial" font-weight="bold" font-size="11" text-anchor="middle" fill="#087b36">J</text>
+</svg>

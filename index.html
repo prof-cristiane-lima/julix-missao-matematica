@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- [PODE MODIFICAR] Altere apenas o texto do título, se desejar. -->
+  <title>Júlia Adventure | Missão Matemática</title>
+  <!-- [NÃO MODIFICAR] Estes arquivos conectam a página ao estilo e às bibliotecas do jogo. -->
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">J</span><div><!-- [PODE MODIFICAR] Textos visíveis da marca. Preserve as classes. -->
+        <strong>JÚLIA ADVENTURE</strong><small>MISSÃO MATEMÁTICA</small></div></div>
+      <button class="ghost-button" id="show-ranking-top">🏆 Ranking</button>
+    </header>
+
+    <section id="home-screen" class="screen hero-screen">
+      <div class="hero-copy">
+        <p class="eyebrow">UMA AVENTURA PELO CONHECIMENTO</p>
+        <h1>JULIX E A<br><span>MISSÃO MATEMÁTICA</span></h1>
+        <!-- [PODE MODIFICAR] Texto de apresentação da tela inicial. -->
+        <p>Explore quatro mundos, supere desafios e mostre tudo o que você aprendeu na Matemática!</p>
+        <p class="orientacao-celular">Vire a tela para melhor experiência.</p>
+        <label for="player-name">Digite seu nome para começar</label>
+        <input id="player-name" maxlength="18" placeholder="Ex.: Ana Clara" autocomplete="off">
+        <label for="player-school">Qual é a sua escola?</label>
+        <select id="player-school" required>
+          <option value="" disabled selected>Selecione uma opção</option>
+          <option>E.M. Barjas Negri</option>
+          <option>E.M. Frei Heliodoro</option>
+          <option>E.M. Profº Ubiraci Carvalho</option>
+          <option>CETI - Profª Júlia Nunes Alves</option>
+          <option>Sem escola</option>
+        </select>
+        <button id="start-button" class="primary-button">▶ COMEÇAR A AVENTURA</button>
+        <button id="show-ranking-home" class="secondary-button">🏆 Ver ranking dos jogadores</button>
+        <p class="tiny-note ajuda-teclado">Use ← → ou A/D para andar e Espaço, ↑ ou W para pular.</p>
+      </div>
+      <div class="hero-mascot">
+        <div class="glow"></div>
+        <img id="hero-mascot-image" src="mascot.svg" alt="JULIX, mascote da aventura">
+        <div class="mascot-caption">JULIX <small>O mascote da missão!</small></div>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen game-screen hidden">
+      <div class="game-hud">
+        <div><small>JOGADOR</small><strong id="hud-player">—</strong></div>
+        <div><small>MUNDO</small><strong id="hud-world">6º ANO</strong></div>
+        <div><small>PONTOS</small><strong id="hud-score">0</strong></div>
+        <div><small>VIDAS</small><strong id="hud-lives" role="img" aria-label="3 vidas"></strong></div>
+        <button id="pause-button" class="ghost-button">Pausar</button>
+      </div>
+      <p class="orientacao-celular">Vire a tela para melhor experiência.</p>
+      <div class="canvas-wrap">
+        <canvas id="game-canvas" width="960" height="540" aria-label="Jogo de plataforma Júlia Adventure"></canvas>
+        <div id="pause-overlay" class="canvas-overlay hidden"><div class="dialog-card"><h2>Jogo pausado</h2><button id="resume-button" class="primary-button">Continuar</button></div></div>
+      </div>
+      <div class="controles-toque">
+        <div class="direcoes-toque">
+          <button type="button" data-acao-toque="esquerda" aria-label="Mover para a esquerda">←</button>
+          <button type="button" data-acao-toque="direita" aria-label="Mover para a direita">→</button>
+        </div>
+        <button type="button" class="pulo-toque" data-acao-toque="pular">Pular</button>
+      </div>
+      <div class="game-help"><span class="ajuda-teclado">← → / A D : movimentar</span><span class="ajuda-teclado">ESPAÇO / ↑ / W : pular</span><span>Encontre os blocos <b>?</b> para responder</span></div>
+    </section>
+
+    <section id="ranking-screen" class="screen panel-screen hidden">
+      <div class="panel-heading"><div><p class="eyebrow">OS DESTAQUES DA AVENTURA</p><h2>🏆 Hall dos Campeões</h2></div><button id="close-ranking" class="ghost-button">✕ Voltar</button></div>
+      <p class="muted">Classificação geral compartilhada entre os computadores conectados.</p>
+      <div id="ranking-status" class="status-line">Carregando ranking...</div>
+      <div class="table-wrap"><table><thead><tr><th>#</th><th>Jogador</th><th>Escola</th><th>Pontos</th><th>Acertos</th><th>Dicas</th><th>Data</th><th>Situação</th></tr></thead><tbody id="ranking-body"><tr><td colspan="8">Carregando...</td></tr></tbody></table></div>
+      <button id="refresh-ranking" class="secondary-button">↻ Atualizar classificação</button>
+    </section>
+
+    <section id="question-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="question-title">
+      <div class="dialog-card question-card">
+        <div class="question-meta"><span id="question-stage">FASE 1 • 6º ANO</span><span id="question-number">DESAFIO 1/6</span></div>
+        <div class="question-status"><span id="question-difficulty" class="difficulty-badge easy">FÁCIL</span><span id="question-timer" class="question-timer">⏱ 30s</span></div>
+        <h2 id="question-title">Pergunta</h2>
+        <div id="hint-box" class="hint-box hidden"></div>
+        <button id="hint-button" class="hint-button">💡 Pedir uma dica <small>(custa 50 pontos)</small></button>
+        <div id="answers" class="answers"></div>
+        <p id="question-feedback" class="feedback" aria-live="polite"></p>
+        <button id="continue-button" class="primary-button hidden">CONTINUAR ▶</button>
+      </div>
+    </section>
+
+    <section id="result-screen" class="screen panel-screen hidden">
+      <div class="result-hero"><div class="result-trophy">🏆</div><p class="eyebrow">MISSÃO CONCLUÍDA</p><h2>Parabéns, <span id="result-name">jogador</span>!</h2><p>Você percorreu os quatro mundos da Matemática!</p></div>
+      <div class="result-stats">
+        <div><small>PONTUAÇÃO FINAL</small><strong id="result-score">0</strong></div>
+        <div><small>ACERTOS</small><strong id="result-correct">0</strong></div>
+        <div><small>ERROS</small><strong id="result-wrong">0</strong></div>
+        <div><small>DICAS USADAS</small><strong id="result-hints">0</strong></div>
+      </div>
+      <p id="save-status" class="status-line">Enviando resultado para o ranking online...</p>
+      <div class="result-actions"><button id="result-ranking" class="secondary-button">🏆 Ver ranking</button><button id="play-again" class="primary-button">↻ Jogar novamente</button></div>
+    </section>
+
+    <section id="gameover-screen" class="screen panel-screen hidden">
+      <div class="result-hero"><div class="result-trophy">💪</div><p class="eyebrow">FIM DE JOGO</p><h2>Não desista, aventureiro!</h2><p>Suas vidas acabaram. Tente novamente para completar a missão.</p></div>
+      <div class="result-stats"><div><small>PONTUAÇÃO</small><strong id="over-score">0</strong></div><div><small>ACERTOS</small><strong id="over-correct">0</strong></div><div><small>ERROS</small><strong id="over-wrong">0</strong></div><div><small>DICAS</small><strong id="over-hints">0</strong></div></div>
+      <!-- [CORREÇÃO TÉCNICA] Área de status usada pelo JavaScript ao salvar partidas não concluídas. -->
+      <p id="save-status-over" class="status-line">Resultado da partida.</p>
+      <div class="result-actions"><button id="over-ranking" class="secondary-button">🏆 Ver ranking</button><button id="retry-button" class="primary-button">↻ Tentar novamente</button></div>
+    </section>
+
+    <footer>Júlia Adventure • Projeto educacional de Matemática • Desenvolvido pelos estudantes</footer>
+  </main>
+
+  <!-- [NÃO MODIFICAR] A ordem importa: configuração, perguntas e lógica do jogo. -->
+  <script src="config.js"></script>
+  <script src="questions.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
