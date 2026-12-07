@@ -32,12 +32,11 @@
           <option>Sem escola</option>
         </select>
         <button id="start-button" class="primary-button">▶ COMEÇAR A AVENTURA</button>
-        <button id="show-ranking-home" class="secondary-button">🏆 Ver ranking dos jogadores</button>
         <p class="tiny-note ajuda-teclado">Use ← → ou A/D para andar e Espaço, ↑ ou W para pular.</p>
       </div>
       <div class="hero-mascot">
         <div class="glow"></div>
-        <img id="hero-mascot-image" src="assets/img/mascot.svg" alt="JULIX, mascote da aventura">
+        <img id="hero-mascot-image" class="julix-retrato" src="assets/img/julix/julix_idle.png" alt="JULIX, mascote da aventura">
         <div class="mascot-caption">JULIX <small>O mascote da missão!</small></div>
       </div>
     </section>
@@ -51,10 +50,10 @@
         <button id="pause-button" class="ghost-button">Pausar</button>
       </div>
       <p class="orientacao-celular">Vire a tela para melhor experiência.</p>
-      <div class="canvas-wrap">
+      <div class="canvas-slot"><div class="canvas-wrap">
         <canvas id="game-canvas" width="960" height="540" aria-label="Jogo de plataforma Júlia Adventure"></canvas>
         <div id="pause-overlay" class="canvas-overlay hidden"><div class="dialog-card"><h2>Jogo pausado</h2><button id="resume-button" class="primary-button">Continuar</button></div></div>
-      </div>
+      </div></div>
       <div class="controles-toque">
         <div class="direcoes-toque">
           <button type="button" data-acao-toque="esquerda" aria-label="Mover para a esquerda">←</button>

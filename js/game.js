@@ -144,13 +144,6 @@ const spritesJulix = {
 };
 for (const [pose, sprite] of Object.entries(spritesJulix)) {
   const imagem = new Image();
-  if (pose === "parado") {
-    imagem.addEventListener("load", () => {
-      const retrato = $("hero-mascot-image");
-      retrato.src = imagem.src;
-      retrato.classList.add("julix-retrato");
-    });
-  }
   imagem.src = `assets/img/julix/${sprite.arquivo}`;
   sprite.imagem = imagem;
 }
@@ -654,7 +647,6 @@ function reiniciar() {
 $("start-button").addEventListener("click",iniciarJogo);
 $("player-name").addEventListener("keydown",e=>{if(e.key==="Enter")iniciarJogo();});
 $("show-ranking-top").addEventListener("click",carregarRanking);
-$("show-ranking-home").addEventListener("click",carregarRanking);
 $("close-ranking").addEventListener("click",()=>mostrarTela("home-screen"));
 $("refresh-ranking").addEventListener("click",carregarRanking);
 $("hint-button").addEventListener("click",pedirDica);

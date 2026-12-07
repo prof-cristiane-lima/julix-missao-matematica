@@ -145,6 +145,7 @@ button,input{font:inherit}.app-shell{max-width:1200px;margin:auto;padding:18px 2
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas: "hud hud hud" "left canvas right";
+    grid-template-rows: auto minmax(0, 1fr);
     gap: 6px;
     margin: 5px 0 0;
     padding: 6px;
@@ -159,10 +160,8 @@ button,input{font:inherit}.app-shell{max-width:1200px;margin:auto;padding:18px 2
   .topbar .ghost-button {
     padding: 7px 10px;
   }
-  .canvas-wrap {
+  .canvas-slot {
     grid-area: canvas;
-    justify-self: center;
-    width: min(100%, calc((100dvh - 120px) * 16 / 9));
   }
   .controles-toque {
     display: contents;
@@ -178,4 +177,36 @@ button,input{font:inherit}.app-shell{max-width:1200px;margin:auto;padding:18px 2
   .answers {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* ===== Ajuste: tudo cabe na tela sem rolar ===== */
+html{height:100%}
+body{height:100dvh;overflow:hidden}
+.app-shell{height:100dvh;display:flex;flex-direction:column;padding:10px 24px 0}
+.topbar{padding:4px 4px 10px;flex:none}
+.brand-mark{width:36px;height:36px;font-size:21px}
+.screen{margin:12px 0 0;flex:1 1 0;min-height:0;overflow:auto}
+footer{flex:none;padding:8px;font-size:10px}
+.hero-screen{min-height:0;padding:clamp(14px,3.5dvh,35px) 5%;gap:18px}
+.hero-copy h1{font-size:clamp(16px,min(3.4vw,5.6dvh),42px);margin:clamp(6px,1.5dvh,16px) 0}
+.hero-copy>p:not(.eyebrow){font-size:clamp(13px,2.2dvh,17px);line-height:1.4;margin:0}
+.hero-copy label{margin:clamp(8px,2dvh,25px) 0 5px}
+.hero-copy input,.hero-copy select{padding:clamp(8px,1.6dvh,14px) 14px}
+.primary-button{margin-top:clamp(8px,1.6dvh,14px);padding:clamp(8px,1.5dvh,13px) 18px}
+.secondary-button{margin-top:clamp(6px,1.2dvh,12px);padding:clamp(8px,1.5dvh,13px) 18px}
+.tiny-note{margin-top:clamp(6px,1.4dvh,18px)}
+.hero-mascot{min-height:0;height:100%}
+.hero-mascot img.julix-retrato{width:auto;max-width:100%;max-height:calc(100% - 60px);height:auto}
+.glow{width:min(300px,40dvh);height:min(300px,40dvh)}
+@media (max-height:640px){.tiny-note,.eyebrow{display:none}}
+.game-screen{display:flex;flex-direction:column;padding:10px 12px}
+.game-hud{flex:none;padding:0 5px 8px}
+.canvas-slot{flex:1 1 0;min-height:0;container-type:size;display:grid;place-items:center}
+.canvas-wrap{width:min(100cqw,calc(100cqh * 16 / 9));aspect-ratio:16/9}
+.canvas-wrap canvas{height:100%}
+.game-help{flex:none;padding:8px 3px 0}
+.controles-toque{flex:none}
+@media (max-width:760px){.app-shell{padding:8px 10px 0}}
+@media (any-pointer: coarse) and (orientation: landscape) and (max-height: 600px) {
+  .game-screen{display:grid;height:100%}
 }
