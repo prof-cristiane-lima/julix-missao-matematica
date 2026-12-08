@@ -103,12 +103,11 @@ footer{flex:none;padding:8px;font-size:10px}
 .game-screen .canvas-wrap canvas{width:100%;height:100%}
 .game-screen>.orientacao-celular{position:absolute;top:4px;left:0;right:0;text-align:center;margin:0;z-index:6;font-size:12px;color:var(--yellow);font-weight:800}
 .canvas-overlay{z-index:4}
-.menu-button{position:absolute;z-index:3;left:1.5cqw;top:calc(100cqh * 52 / 540);width:max(38px,5.5cqh);height:max(38px,5.5cqh);border:1px solid #ffffff55;border-radius:10px;background:#061326cc;color:#fff;font-size:max(18px,3.2cqh);line-height:1;cursor:pointer}
-.hud-menu{position:absolute;z-index:3;left:1.5cqw;top:calc(100cqh * 52 / 540 + max(38px,5.5cqh) + 6px);min-width:170px;max-width:60cqw;padding:12px 14px;border:1px solid #ffffff44;border-radius:12px;background:#061326ee;display:flex;flex-direction:column;gap:8px}
-.hud-menu div{display:flex;flex-direction:column;gap:2px}
-.hud-menu small{font-size:10px;color:#9db6cc;font-weight:900;letter-spacing:1px}
-.hud-menu strong{font-size:15px;overflow-wrap:anywhere}
-.hud-menu p{margin:2px 0 0;font-size:11px;color:#b8cce0}
+.hud-canto{position:absolute;z-index:3;top:calc(100cqh * 56 / 540);padding:max(4px,.9cqh) max(10px,1.6cqh);border-radius:10px;background:#061326cc;border:1px solid #ffffff40;font-size:max(13px,2.8cqh);font-weight:900;color:#fff;max-width:45cqw}
+.hud-esq{left:1.5cqw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hud-dir{right:1.5cqw}
+.hud-dir span{font-size:max(10px,2cqh);color:#9db6cc;letter-spacing:1px}
+.hud-dir strong{color:var(--yellow)}
 .barra-chao{position:absolute;z-index:3;left:0;right:0;bottom:0;height:calc(100cqh * 70 / 540);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 1.5cqw}
 .barra-chao .direcoes-toque,.barra-chao .acoes-chao{display:flex;align-items:center;gap:8px}
 .barra-chao button{min-width:max(44px,7cqh);height:max(40px,7.5cqh);padding:0 14px;border:1px solid #5c87a8;border-radius:10px;background:#173b5ccc;color:#fff;font-size:max(16px,3.4cqh);font-weight:900;cursor:pointer;touch-action:none;user-select:none}

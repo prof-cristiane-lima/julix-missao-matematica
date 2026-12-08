@@ -21,7 +21,7 @@
         <p>Explore quatro mundos, supere desafios e mostre tudo o que você aprendeu na Matemática!</p>
         <p class="orientacao-celular">Vire a tela para melhor experiência.</p>
         <label for="player-name">Digite seu nome para começar</label>
-        <input id="player-name" maxlength="18" placeholder="Ex.: Ana Clara" autocomplete="off">
+        <input id="player-name" maxlength="10" placeholder="Ex.: Ana Clara" autocomplete="off">
         <label for="player-school">Qual é a sua escola?</label>
         <select id="player-school" required>
           <option value="" disabled selected>Selecione uma opção</option>
@@ -45,13 +45,8 @@
       <p class="orientacao-celular">Vire a tela para melhor experiência.</p>
       <div class="canvas-slot"><div class="canvas-wrap">
         <canvas id="game-canvas" width="960" height="540" aria-label="Jogo de plataforma Júlia Adventure"></canvas>
-        <button id="menu-button" class="menu-button" type="button" aria-expanded="false" aria-controls="hud-menu" aria-label="Abrir menu de informações">☰</button>
-        <div id="hud-menu" class="hud-menu hidden">
-          <div><small>JOGADOR</small><strong id="hud-player">—</strong></div>
-          <div><small>MUNDO</small><strong id="hud-world">6º ANO</strong></div>
-          <div><small>PONTOS</small><strong id="hud-score">0</strong></div>
-          <p>Encontre os blocos <b>?</b> para responder</p>
-        </div>
+        <div id="hud-player" class="hud-canto hud-esq" aria-label="Jogador">—</div>
+        <div class="hud-canto hud-dir"><span>PONTOS</span> <strong id="hud-score">0</strong></div>
         <div class="barra-chao">
           <div class="direcoes-toque">
             <button type="button" data-acao-toque="esquerda" aria-label="Mover para a esquerda">←</button>

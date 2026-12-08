@@ -148,16 +148,6 @@ for (const [pose, sprite] of Object.entries(spritesJulix)) {
   sprite.imagem = imagem;
 }
 
-// Menu com jogador, mundo e pontos (fica escondido durante o jogo).
-function fecharMenuJogo() {
-  $("hud-menu").classList.add("hidden");
-  $("menu-button").setAttribute("aria-expanded", "false");
-}
-$("menu-button").addEventListener("click", () => {
-  const aberto = $("hud-menu").classList.toggle("hidden") === false;
-  $("menu-button").setAttribute("aria-expanded", String(aberto));
-});
-
 // Pede tela cheia ao navegador (precisa de um clique; falhas são ignoradas).
 function telaCheia() {
   const el = document.documentElement;
@@ -174,7 +164,7 @@ function iniciarJogo() {
   }
   const escola = $("player-school");
   if (!escola.reportValidity()) return;
-  jogador = nome.slice(0,18);
+  jogador = nome.slice(0,10);
   escolaJogador = escola.value;
   faseAtual = 0; perguntaAtual = 0; pontos = 0; acertos = 0; erros = 0; dicas = 0; vidas = REGRAS.vidasIniciais;
   jogoFinalizado = false; ultimaPontuacaoEnviada = false; partidaCompleta = false;
@@ -186,7 +176,6 @@ function iniciarJogo() {
   mundo.ultimoTempo = 0;
   $("pause-button").textContent = "Pausar";
   $("hud-player").textContent = jogador;
-  fecharMenuJogo();
   telaCheia();
   mostrarTela("game-screen");
   carregarFase();
@@ -229,7 +218,6 @@ function carregarFase() {
 ];
   // Moedas distribuídas pelo percurso.
   mundo.moedas = Array.from({length:22},(_,i)=>({x:i<5?110+i*40:390+(i-5)*112,y:i<5?420:(i%2===0?420:300),coletada:false}));
-  $("hud-world").textContent = fases[faseAtual].ano;
   desenhar();
 }
 
@@ -541,7 +529,7 @@ if(x + p.w < -200 || x > 1000) return;
   ctx.fillStyle = "#ffffff";
   ctx.font = "bold 24px Nunito";
   ctx.textBaseline = "middle";
-  ctx.fillText(fase.nome, 25, 24);
+  ctx.fillText(`${fase.nome} - ${fase.ano}`, 25, 24);
 
   const larguraProgresso = 175;
   const inicioProgresso = canvas.width - 25 - larguraProgresso;
