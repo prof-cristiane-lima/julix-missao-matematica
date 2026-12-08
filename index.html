@@ -42,26 +42,29 @@
     </section>
 
     <section id="game-screen" class="screen game-screen hidden">
-      <div class="game-hud">
-        <div><small>JOGADOR</small><strong id="hud-player">—</strong></div>
-        <div><small>MUNDO</small><strong id="hud-world">6º ANO</strong></div>
-        <div><small>PONTOS</small><strong id="hud-score">0</strong></div>
-        <div><small>VIDAS</small><strong id="hud-lives" role="img" aria-label="3 vidas"></strong></div>
-        <button id="pause-button" class="ghost-button">Pausar</button>
-      </div>
       <p class="orientacao-celular">Vire a tela para melhor experiência.</p>
       <div class="canvas-slot"><div class="canvas-wrap">
         <canvas id="game-canvas" width="960" height="540" aria-label="Jogo de plataforma Júlia Adventure"></canvas>
+        <button id="menu-button" class="menu-button" type="button" aria-expanded="false" aria-controls="hud-menu" aria-label="Abrir menu de informações">☰</button>
+        <div id="hud-menu" class="hud-menu hidden">
+          <div><small>JOGADOR</small><strong id="hud-player">—</strong></div>
+          <div><small>MUNDO</small><strong id="hud-world">6º ANO</strong></div>
+          <div><small>PONTOS</small><strong id="hud-score">0</strong></div>
+          <p>Encontre os blocos <b>?</b> para responder</p>
+        </div>
+        <div class="barra-chao">
+          <div class="direcoes-toque">
+            <button type="button" data-acao-toque="esquerda" aria-label="Mover para a esquerda">←</button>
+            <button type="button" data-acao-toque="direita" aria-label="Mover para a direita">→</button>
+          </div>
+          <strong id="hud-lives" role="img" aria-label="3 vidas"></strong>
+          <div class="acoes-chao">
+            <button id="pause-button" class="ghost-button">Pausar</button>
+            <button type="button" class="pulo-toque" data-acao-toque="pular">Pular</button>
+          </div>
+        </div>
         <div id="pause-overlay" class="canvas-overlay hidden"><div class="dialog-card"><h2>Jogo pausado</h2><button id="resume-button" class="primary-button">Continuar</button></div></div>
       </div></div>
-      <div class="controles-toque">
-        <div class="direcoes-toque">
-          <button type="button" data-acao-toque="esquerda" aria-label="Mover para a esquerda">←</button>
-          <button type="button" data-acao-toque="direita" aria-label="Mover para a direita">→</button>
-        </div>
-        <button type="button" class="pulo-toque" data-acao-toque="pular">Pular</button>
-      </div>
-      <div class="game-help"><span class="ajuda-teclado">← → / A D : movimentar</span><span class="ajuda-teclado">ESPAÇO / ↑ / W : pular</span><span>Encontre os blocos <b>?</b> para responder</span></div>
     </section>
 
     <section id="ranking-screen" class="screen panel-screen hidden">

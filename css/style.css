@@ -59,124 +59,19 @@ button,input{font:inherit}.app-shell{max-width:1200px;margin:auto;padding:18px 2
 @media (max-width: 760px) {
   .hero-mascot img.julix-retrato { width: min(100%, 230px); }
 }
-.controles-toque,
-.orientacao-celular {
-  display: none;
+.orientacao-celular{display:none}
+@media (any-pointer: coarse) and (orientation: portrait) {
+  .hero-copy > .orientacao-celular { display:block;margin:0 0 10px;color:var(--yellow);font-size:13px;font-weight:800 }
+  .game-screen > .orientacao-celular { display:block }
 }
 @media (any-pointer: coarse) {
-  .ajuda-teclado {
-    display: none;
-  }
-  .controles-toque,
-  .direcoes-toque {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-  .controles-toque {
-    justify-content: space-between;
-    margin-top: 10px;
-  }
-  .controles-toque button {
-    min-width: 48px;
-    min-height: 48px;
-    padding: 0 10px;
-    border: 1px solid #5c87a8;
-    border-radius: 10px;
-    background: #173b5c;
-    color: white;
-    font-size: 22px;
-    font-weight: 900;
-    touch-action: none;
-    user-select: none;
-  }
-  .controles-toque .pulo-toque {
-    background: var(--green);
-    color: #052316;
-    font-size: 16px;
-  }
-  .controles-toque button.ativo {
-    filter: brightness(.8);
-  }
-  .question-card {
-    max-height: calc(100dvh - 32px);
-    min-height: 0;
-    overflow-y: auto;
-  }
-  .canvas-overlay .dialog-card {
-    padding: 12px;
-  }
-  .canvas-overlay h2 {
-    margin: 0;
-  }
-}
-@media (any-pointer: coarse) and (orientation: portrait) {
-  .hero-copy > .orientacao-celular,
-  .game-screen > .orientacao-celular {
-    display: block;
-    margin: 0 0 10px;
-    color: var(--yellow);
-    font-size: 13px;
-    font-weight: 800;
-  }
-  .game-hud {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  #hud-player {
-    overflow-wrap: anywhere;
-  }
+  .ajuda-teclado{display:none}
+  .question-card{max-height:calc(100dvh - 32px);min-height:0;overflow-y:auto}
+  .canvas-overlay .dialog-card{padding:12px}
+  .canvas-overlay h2{margin:0}
 }
 @media (any-pointer: coarse) and (orientation: landscape) and (max-height: 600px) {
-  .app-shell:has(.game-screen:not(.hidden)) {
-    padding: 6px 10px;
-  }
-  .app-shell:has(.game-screen:not(.hidden)) .topbar {
-    padding: 0 0 5px;
-  }
-  .app-shell:has(.game-screen:not(.hidden)) .brand-mark {
-    width: 32px;
-    height: 32px;
-  }
-  .app-shell:has(.game-screen:not(.hidden)) footer,
-  .game-help {
-    display: none;
-  }
-  .game-screen {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas: "hud hud hud" "left canvas right";
-    grid-template-rows: auto minmax(0, 1fr);
-    gap: 6px;
-    margin: 5px 0 0;
-    padding: 6px;
-  }
-  .game-hud {
-    grid-area: hud;
-    display: flex;
-    gap: 6px;
-    padding: 0 2px;
-  }
-  .game-hud .ghost-button,
-  .topbar .ghost-button {
-    padding: 7px 10px;
-  }
-  .canvas-slot {
-    grid-area: canvas;
-  }
-  .controles-toque {
-    display: contents;
-  }
-  .direcoes-toque {
-    grid-area: left;
-    align-self: end;
-  }
-  .pulo-toque {
-    grid-area: right;
-    align-self: end;
-  }
-  .answers {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .answers{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 /* ===== Ajuste: tudo cabe na tela sem rolar ===== */
@@ -199,14 +94,26 @@ footer{flex:none;padding:8px;font-size:10px}
 .hero-mascot img.julix-retrato{width:auto;max-width:100%;max-height:calc(100% - 60px);height:auto}
 .glow{width:min(300px,40dvh);height:min(300px,40dvh)}
 @media (max-height:640px){.tiny-note,.eyebrow{display:none}}
-.game-screen{display:flex;flex-direction:column;padding:10px 12px}
-.game-hud{flex:none;padding:0 5px 8px}
-.canvas-slot{flex:1 1 0;min-height:0;container-type:size;display:grid;place-items:center}
-.canvas-wrap{width:min(100cqw,calc(100cqh * 16 / 9));aspect-ratio:16/9}
-.canvas-wrap canvas{height:100%}
-.game-help{flex:none;padding:8px 3px 0}
-.controles-toque{flex:none}
 @media (max-width:760px){.app-shell{padding:8px 10px 0}}
-@media (any-pointer: coarse) and (orientation: landscape) and (max-height: 600px) {
-  .game-screen{display:grid;height:100%}
-}
+
+/* ===== Jogo em tela cheia ===== */
+.game-screen{position:fixed;inset:0;z-index:5;margin:0;padding:0;border:0;border-radius:0;background:#020a14;display:block;overflow:hidden}
+.game-screen .canvas-slot{position:absolute;inset:0;display:grid;place-items:center;container-type:size}
+.game-screen .canvas-wrap{position:relative;container-type:size;width:min(100cqw,calc(100cqh * 16 / 9));height:auto;aspect-ratio:16/9;border:0;border-radius:0}
+.game-screen .canvas-wrap canvas{width:100%;height:100%}
+.game-screen>.orientacao-celular{position:absolute;top:4px;left:0;right:0;text-align:center;margin:0;z-index:6;font-size:12px;color:var(--yellow);font-weight:800}
+.canvas-overlay{z-index:4}
+.menu-button{position:absolute;z-index:3;left:1.5cqw;top:calc(100cqh * 52 / 540);width:max(38px,5.5cqh);height:max(38px,5.5cqh);border:1px solid #ffffff55;border-radius:10px;background:#061326cc;color:#fff;font-size:max(18px,3.2cqh);line-height:1;cursor:pointer}
+.hud-menu{position:absolute;z-index:3;left:1.5cqw;top:calc(100cqh * 52 / 540 + max(38px,5.5cqh) + 6px);min-width:170px;max-width:60cqw;padding:12px 14px;border:1px solid #ffffff44;border-radius:12px;background:#061326ee;display:flex;flex-direction:column;gap:8px}
+.hud-menu div{display:flex;flex-direction:column;gap:2px}
+.hud-menu small{font-size:10px;color:#9db6cc;font-weight:900;letter-spacing:1px}
+.hud-menu strong{font-size:15px;overflow-wrap:anywhere}
+.hud-menu p{margin:2px 0 0;font-size:11px;color:#b8cce0}
+.barra-chao{position:absolute;z-index:3;left:0;right:0;bottom:0;height:calc(100cqh * 70 / 540);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 1.5cqw}
+.barra-chao .direcoes-toque,.barra-chao .acoes-chao{display:flex;align-items:center;gap:8px}
+.barra-chao button{min-width:max(44px,7cqh);height:max(40px,7.5cqh);padding:0 14px;border:1px solid #5c87a8;border-radius:10px;background:#173b5ccc;color:#fff;font-size:max(16px,3.4cqh);font-weight:900;cursor:pointer;touch-action:none;user-select:none}
+.barra-chao #pause-button{font-size:max(13px,2.6cqh);touch-action:auto;background:#061326cc;border-color:#ffffff55}
+.barra-chao .pulo-toque{background:var(--green);border-color:var(--green);color:#052316;font-size:max(14px,2.8cqh)}
+.barra-chao button.ativo{filter:brightness(.8)}
+.barra-chao #hud-lives{display:flex;gap:4px;background:#061326aa;border-radius:10px;padding:2px 10px}
+.barra-chao .hud-heart{font-size:max(20px,4.2cqh)}
