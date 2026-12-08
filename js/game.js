@@ -148,12 +148,6 @@ for (const [pose, sprite] of Object.entries(spritesJulix)) {
   sprite.imagem = imagem;
 }
 
-// Pede tela cheia ao navegador (precisa de um clique; falhas são ignoradas).
-function telaCheia() {
-  const el = document.documentElement;
-  if (!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().catch(() => {});
-}
-
 // Inicializa uma nova partida e zera os dados.
 function iniciarJogo() {
   const nome = $("player-name").value.trim();
@@ -176,7 +170,6 @@ function iniciarJogo() {
   mundo.ultimoTempo = 0;
   $("pause-button").textContent = "Pausar";
   $("hud-player").textContent = jogador;
-  telaCheia();
   mostrarTela("game-screen");
   carregarFase();
   atualizarHUD();
