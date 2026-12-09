@@ -116,3 +116,13 @@ footer{flex:none;padding:8px;font-size:10px}
 .barra-chao button.ativo{filter:brightness(.8)}
 .barra-chao #hud-lives{display:flex;gap:4px;background:#061326aa;border-radius:10px;padding:2px 10px}
 .barra-chao .hud-heart{font-size:max(20px,4.2cqh)}
+
+/* Pergunta: nunca fica cortada em telas baixas */
+.question-card{max-height:calc(100dvh - 32px);overflow-y:auto}
+@media (max-height:520px){
+  .dialog-card.question-card{padding:12px 16px}
+  .question-card h2{font-size:clamp(16px,4.5dvh,22px);margin:8px 0}
+  .question-status{margin:6px 0 2px}
+  .answer-button{padding:8px 12px}
+  .hint-button{padding:7px 12px;margin:2px 0 6px}
+}
