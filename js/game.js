@@ -418,7 +418,7 @@ async function salvarPontuacaoOnline() {
   if (error) {
     console.error(error);
     status.textContent = error.code === "PGRST204"
-      ? "Atualize a tabela do ranking com database/ranking-escola.sql no Supabase."
+      ? "Atualize a tabela do ranking rodando database/ranking.sql no Supabase."
       : "Não foi possível salvar online. Verifique a conexão e as configurações do Supabase.";
     status.className = "status-line bad";
   } else {
@@ -450,7 +450,7 @@ async function carregarRanking() {
   if (error) {
     console.error(error);
     status.textContent = error.code === "42703"
-      ? "Atualize a tabela do ranking com database/ranking-escola.sql no Supabase."
+      ? "Atualize a tabela do ranking rodando database/ranking.sql no Supabase."
       : "Erro ao consultar o ranking. Confira as políticas e a conexão.";
     corpo.innerHTML = '<tr><td colspan="8">Não foi possível carregar.</td></tr>';
     return;
