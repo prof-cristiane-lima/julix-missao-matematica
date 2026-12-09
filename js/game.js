@@ -94,6 +94,7 @@ let escolaJogador = "";
 let faseAtual = 0;
 let perguntaAtual = 0;
 let perguntasDaFase = [];
+let respostaSelecionada = null;
 let rodadaPartida = 0; // 0 a 3: qual das 4 rodadas de questões esta partida usa
 let perguntaEmbaralhada = null;
 let tempoRestante = 0;
@@ -261,6 +262,8 @@ function abrirPergunta(indice) {
   $("question-feedback").textContent = "";
   $("question-feedback").className = "feedback";
   $("continue-button").classList.add("hidden");
+  $("confirm-button").classList.add("hidden");
+  respostaSelecionada = null;
   tempoRestante = REGRAS.segundosPorFase[faseAtual];
   atualizarTemporizador();
 
@@ -268,12 +271,26 @@ function abrirPergunta(indice) {
     const botao = document.createElement("button");
     botao.className = "answer-button";
     botao.textContent = `${String.fromCharCode(65+i)}) ${alternativa}`;
-    botao.addEventListener("click",()=>responder(i));
+    botao.addEventListener("click",()=>selecionarResposta(i));
     $("answers").appendChild(botao);
   });
   $("question-modal").classList.remove("hidden");
   iniciarTemporizador();
   tocarEfeito(somCaixa);
+}
+
+// O aluno escolhe uma alternativa (pode trocar) e só então confirma.
+function selecionarResposta(indice) {
+  if (perguntaRespondida) return;
+  respostaSelecionada = indice;
+  [...$("answers").children].forEach((b, i) => b.classList.toggle("selected", i === indice));
+  $("confirm-button").textContent = `✔ CONFIRMAR RESPOSTA ${String.fromCharCode(65 + indice)}`;
+  $("confirm-button").classList.remove("hidden");
+}
+
+function confirmarResposta() {
+  if (respostaSelecionada === null || perguntaRespondida) return;
+  responder(respostaSelecionada);
 }
 
 function atualizarTemporizador() {
@@ -318,6 +335,7 @@ function responder(indice, tempoEsgotado = false) {
   if (perguntaRespondida) return;
   perguntaRespondida = true;
   pararTemporizador();
+  $("confirm-button").classList.add("hidden");
   const p = perguntaEmbaralhada;
   const botoes = [...$("answers").children];
   botoes.forEach((b,i)=>{
@@ -462,7 +480,7 @@ async function carregarRanking() {
   }
   corpo.innerHTML = data.map((item,i)=>{
     const dataFormatada = new Date(item.created_at).toLocaleDateString("pt-BR");
-    return `<tr><td>${i+1}</td><td>${escaparHTML(item.player_name)}</td><td>${escaparHTML(item.school || "—")}</td><td>${item.score}</td><td>${item.correct_answers}</td><td>${item.hints_used}</td><td>${dataFormatada}</td><td>${item.completed ? "Concluiu" : "Em andamento"}</td></tr>`;
+    return `<tr><td>${i+1}</td><td>${escaparHTML(item.player_name)}</td><td>${escaparHTML(item.school || "—")}</td><td>${item.score}</td><td>${item.correct_answers}</td><td>${item.hints_used}</td><td>${dataFormatada}</td><td>${item.completed ? "Concluiu" : "Fim de jogo"}</td></tr>`;
   }).join("");
 }
 
@@ -661,6 +679,7 @@ $("refresh-ranking").addEventListener("click",carregarRanking);
 $("hint-button").addEventListener("click",pedirDica);
 $("continue-button").addEventListener("click",continuarDepoisDaPergunta);
 $("pause-button").addEventListener("click",pausar);
+$("confirm-button").addEventListener("click",confirmarResposta);
 $("resume-button").addEventListener("click",pausar);
 $("result-ranking").addEventListener("click",carregarRanking);
 $("over-ranking").addEventListener("click",carregarRanking);

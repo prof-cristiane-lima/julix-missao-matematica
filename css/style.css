@@ -126,3 +126,6 @@ footer{flex:none;padding:8px;font-size:10px}
   .answer-button{padding:8px 12px}
   .hint-button{padding:7px 12px;margin:2px 0 6px}
 }
+
+.answer-button.selected{background:#1f5f8f;border-color:#ffd84a;box-shadow:0 0 0 2px #ffd84a66}
+.confirm-button{width:100%;margin-top:12px}
