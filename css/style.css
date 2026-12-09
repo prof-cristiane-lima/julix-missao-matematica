@@ -17,9 +17,7 @@ button,input{font:inherit}.app-shell{max-width:1200px;margin:auto;padding:18px 2
 @keyframes timerPulse{from{transform:scale(1)}to{transform:scale(1.06)}}
 .hero-mascot img.julix-retrato {
   width: min(100%, 366px);
-  aspect-ratio: 436 / 511;
-  object-fit: cover;
-  object-position: center 59.15%;
+  object-fit: contain;
 }
 .julix-retrato + .mascot-caption {
   margin-top: 12px;
