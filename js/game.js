@@ -94,6 +94,7 @@ let escolaJogador = "";
 let faseAtual = 0;
 let perguntaAtual = 0;
 let perguntasDaFase = [];
+let rodadaPartida = 0; // 0 a 3: qual das 4 rodadas de questões esta partida usa
 let perguntaEmbaralhada = null;
 let tempoRestante = 0;
 let temporizadorQuestao = null;
@@ -148,6 +149,15 @@ for (const [pose, sprite] of Object.entries(spritesJulix)) {
   sprite.imagem = imagem;
 }
 
+// Cada partida iniciada usa a rodada seguinte de questões (1, 2, 3, 4, 1, ...).
+// O contador fica salvo neste aparelho/navegador.
+function proximaRodada() {
+  let atual = 0;
+  try { atual = (parseInt(localStorage.getItem("julixRodada"), 10) || 0) % 4; } catch (e) {}
+  try { localStorage.setItem("julixRodada", String((atual + 1) % 4)); } catch (e) {}
+  return atual;
+}
+
 // Inicializa uma nova partida e zera os dados.
 function iniciarJogo() {
   const nome = $("player-name").value.trim();
@@ -162,6 +172,7 @@ function iniciarJogo() {
   escolaJogador = escola.value;
   faseAtual = 0; perguntaAtual = 0; pontos = 0; acertos = 0; erros = 0; dicas = 0; vidas = REGRAS.vidasIniciais;
   jogoFinalizado = false; ultimaPontuacaoEnviada = false; partidaCompleta = false;
+  rodadaPartida = proximaRodada();
   pararTemporizador();
   pausado = false;
   perguntaAberta = false;
@@ -188,8 +199,8 @@ function embaralhar(lista) {
 
 function carregarFase() {
   tocarMusicaFase();
-  // Cada partida recebe uma ordem aleatória das 6 perguntas da fase.
-  perguntasDaFase = embaralhar(fases[faseAtual].perguntas);
+  // As 6 perguntas da fase seguem sempre a mesma ordem; o enunciado muda conforme a rodada.
+  perguntasDaFase = fases[faseAtual].rodadas[rodadaPartida];
   perguntaEmbaralhada = null;
   mundo.camera = 0;
   mundo.player = {x:70,y:300,w:42,h:54,vx:0,vy:0,noChao:false,direcao:1,tempoCorrida:0};
@@ -234,9 +245,8 @@ function abrirPergunta(indice) {
   perguntaRespondida = false;
   dicaUsadaNestaPergunta = false;
   const p = perguntasDaFase[perguntaAtual];
-  // Embaralha as alternativas sem perder a associação com a resposta correta.
-  const alternativas = embaralhar(p.a.map((texto, indice) => ({ texto, correta: indice === p.correct })));
-  perguntaEmbaralhada = { ...p, a: alternativas.map(item => item.texto), correct: alternativas.findIndex(item => item.correta) };
+  // As alternativas seguem a ordem do banco de questões (a correta varia entre A e D).
+  perguntaEmbaralhada = p;
   $("question-stage").textContent = `FASE ${faseAtual+1} • ${fases[faseAtual].ano}`;
   $("question-number").textContent = `DESAFIO ${perguntaAtual+1}/6`;
   $("question-difficulty").textContent = p.difficulty;
