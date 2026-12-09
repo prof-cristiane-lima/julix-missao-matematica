@@ -1,7 +1,7 @@
 // Ranking online (Supabase): preencha com a URL e a chave PUBLICÁVEL do seu projeto.
 // Nunca coloque aqui a chave secret/service_role.
-const SUPABASE_URL = "COLE_AQUI_A_URL_DO_PROJETO";
-const SUPABASE_PUBLISHABLE_KEY = "COLE_AQUI_A_CHAVE_PUBLICAVEL";
+const SUPABASE_URL = "https://hnsosttcgsollujnfyya.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_nNVhWb3d40ekebWfYPwZlA_CzHzcnhg";
 
 let supabaseClient = null;
 
