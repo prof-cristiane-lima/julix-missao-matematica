@@ -139,3 +139,11 @@ footer{flex:none;padding:8px;font-size:10px}
 .hero-mascot .como-jogar{position:relative;z-index:1;margin-top:clamp(6px,1.4dvh,12px);width:min(100%,430px);text-align:left}
 .hero-mascot img.julix-retrato{max-height:calc(100% - 215px)}
 @media (max-width:760px){.hero-mascot img.julix-retrato{max-height:230px}}
+
+.howto-card{max-height:calc(100dvh - 32px);overflow-y:auto}
+.howto-card h2{margin:6px 0 12px;font-size:clamp(20px,5dvh,28px)}
+.howto-card ul{margin:0 0 6px;padding-left:20px;line-height:1.6;font-size:clamp(13px,2.6dvh,16px)}
+.howto-card .primary-button{width:100%}
+.howto-card kbd{display:inline-block;padding:0 6px;border:1px solid #6d8aa5;border-bottom-width:2px;border-radius:5px;background:#0b2036;color:#fff;font:700 .9em Nunito,sans-serif}
+.hero-mascot img.julix-retrato{max-height:calc(100% - 70px)}
+@media (max-width:760px){.hero-mascot img.julix-retrato{max-height:230px}}

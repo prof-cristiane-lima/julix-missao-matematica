@@ -85,6 +85,8 @@ function mostrarTela(id) {
   somRespostaErrada.pause();
   somSemVidas.pause();
   $("question-modal").classList.add("hidden");
+  $("howto-modal").classList.add("hidden");
+  instrucoesAbertas = false;
   $("pause-overlay").classList.add("hidden");
   if (id === "home-screen") tocarMusicaInicial();
   else musicaInicial.pause();
@@ -96,6 +98,7 @@ let faseAtual = 0;
 let perguntaAtual = 0;
 let perguntasDaFase = [];
 let respostaSelecionada = null;
+let instrucoesAbertas = false; // janela "Como jogar" aberta: o jogo espera
 let faseConcluida = false; // as 6 perguntas foram respondidas: a porta está aberta
 let aviso = null;
 let rodadaPartida = 0; // 0 a 3: qual das 4 rodadas de questões esta partida usa
@@ -162,6 +165,21 @@ function proximaRodada() {
   return atual;
 }
 
+// Janela "Como jogar" mostrada ao começar; o jogo só anda depois de fechá-la.
+function abrirInstrucoes() {
+  instrucoesAbertas = true;
+  limparToques();
+  $("howto-modal").classList.remove("hidden");
+  $("howto-button").focus();
+}
+function fecharInstrucoes() {
+  instrucoesAbertas = false;
+  $("howto-modal").classList.add("hidden");
+  mundo.teclas = {};
+  mundo.ultimoTempo = 0;
+}
+$("howto-button").addEventListener("click", fecharInstrucoes);
+
 // Inicializa uma nova partida e zera os dados.
 function iniciarJogo() {
   const nome = $("player-name").value.trim();
@@ -187,6 +205,7 @@ function iniciarJogo() {
   $("hud-player").textContent = jogador;
   mostrarTela("game-screen");
   carregarFase();
+  abrirInstrucoes();
   atualizarHUD();
   cancelAnimationFrame(quadroDoJogo);
   quadroDoJogo = requestAnimationFrame(loop);
@@ -704,7 +723,7 @@ function loop(tempo) {
   if(!mundo.ultimoTempo)mundo.ultimoTempo=tempo;
   const delta=Math.min((tempo-mundo.ultimoTempo)/1000,.035);
   mundo.ultimoTempo=tempo;
-  if(!pausado&&!perguntaAberta)atualizarFisica(delta);
+  if(!pausado&&!perguntaAberta&&!instrucoesAbertas)atualizarFisica(delta);
   desenhar();
   quadroDoJogo = requestAnimationFrame(loop);
 }
@@ -756,7 +775,7 @@ botoesToque.forEach(botao => {
 });
 
 window.addEventListener("keydown",e=>{
-  if ($("game-screen").classList.contains("hidden") || perguntaAberta || pausado) return;
+  if ($("game-screen").classList.contains("hidden") || perguntaAberta || pausado || instrucoesAbertas) return;
   if(["ArrowLeft","ArrowRight","ArrowUp"," "].includes(e.key))e.preventDefault();
   mundo.teclas[e.key]=true;
 });
