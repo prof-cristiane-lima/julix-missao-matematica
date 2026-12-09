@@ -76,6 +76,7 @@ const MOVIMENTO = {
   gravidade: 1450 // intensidade da gravidade
 };
 
+const PORTAL = { x: 2460, y: 365, w: 55, h: 105 };
 const telas = ["home-screen","game-screen","ranking-screen","result-screen","gameover-screen"];
 function mostrarTela(id) {
   telas.forEach(tela => $(tela).classList.toggle("hidden", tela !== id));
@@ -95,6 +96,8 @@ let faseAtual = 0;
 let perguntaAtual = 0;
 let perguntasDaFase = [];
 let respostaSelecionada = null;
+let faseConcluida = false; // as 6 perguntas foram respondidas: a porta está aberta
+let aviso = null;
 let rodadaPartida = 0; // 0 a 3: qual das 4 rodadas de questões esta partida usa
 let perguntaEmbaralhada = null;
 let tempoRestante = 0;
@@ -204,6 +207,8 @@ function carregarFase() {
   perguntasDaFase = fases[faseAtual].rodadas[rodadaPartida];
   perguntaEmbaralhada = null;
   mundo.camera = 0;
+  faseConcluida = false;
+  aviso = null;
   mundo.player = {x:70,y:300,w:42,h:54,vx:0,vy:0,noChao:false,direcao:1,tempoCorrida:0};
   mundo.plataformas = [
     {x:0,y:470,w:2600,h:90},
@@ -379,15 +384,29 @@ function continuarDepoisDaPergunta() {
   }
   perguntaAtual++;
   if (perguntaAtual >= 6) {
-    if (faseAtual < 3) {
-      faseAtual++;
-      perguntaAtual = 0;
-      carregarFase();
-    } else {
-      terminarJogo(true);
-    }
+    // Fase cumprida: a porta se abre e o jogador precisa chegar até ela.
+    faseConcluida = true;
+    mostrarAviso("Porta aberta! Vá até o portal no fim da fase.");
   }
   atualizarHUD();
+}
+
+// Vai para a próxima fase (ou encerra o jogo) quando o jogador entra na porta aberta.
+function atravessarPortal() {
+  faseConcluida = false;
+  if (faseAtual < 3) {
+    faseAtual++;
+    perguntaAtual = 0;
+    carregarFase();
+    atualizarHUD();
+  } else {
+    terminarJogo(true);
+  }
+}
+
+// Aviso rápido desenhado no cenário.
+function mostrarAviso(texto, ms = 4000) {
+  aviso = { texto, ate: performance.now() + ms };
 }
 
 function terminarJogo(completo) {
@@ -534,11 +553,20 @@ if(x + p.w < -200 || x > 1000) return;
     ctx.fillStyle="#fff";ctx.font="bold 30px Nunito";ctx.textAlign="center";ctx.fillText(b.usado?"✓":"?",x+b.w/2,b.y+31);ctx.textAlign="left";
   });
 
-  // Portal final
-  const portalX=2460-camera;
-  ctx.fillStyle="#6b38ce";ctx.fillRect(portalX,365,55,105);
-  ctx.strokeStyle="#e5d5ff";ctx.lineWidth=5;ctx.strokeRect(portalX,365,55,105);
-  ctx.fillStyle="#fff";ctx.font="bold 13px Nunito";ctx.fillText("FIM",portalX+12,420);
+  // Portal final: roxo e brilhante quando aberto; cinza e com cadeado enquanto fechado
+  const portalX=PORTAL.x-camera;
+  if (faseConcluida) {
+    ctx.save();
+    ctx.shadowColor="#c9a6ff";ctx.shadowBlur=22;
+    ctx.fillStyle="#7d46e6";ctx.fillRect(portalX,PORTAL.y,PORTAL.w,PORTAL.h);
+    ctx.restore();
+    ctx.strokeStyle="#f1e6ff";ctx.lineWidth=5;ctx.strokeRect(portalX,PORTAL.y,PORTAL.w,PORTAL.h);
+    ctx.fillStyle="#fff";ctx.font="bold 13px Nunito";ctx.fillText("FIM",portalX+12,420);
+  } else {
+    ctx.fillStyle="#4b4f63";ctx.fillRect(portalX,PORTAL.y,PORTAL.w,PORTAL.h);
+    ctx.strokeStyle="#9aa0b8";ctx.lineWidth=5;ctx.strokeRect(portalX,PORTAL.y,PORTAL.w,PORTAL.h);
+    ctx.fillStyle="#fff";ctx.font="24px Nunito";ctx.textAlign="center";ctx.fillText("🔒",portalX+PORTAL.w/2,428);ctx.textAlign="left";
+  }
 
   const p = mundo.player;
   desenharJulix(p, camera);
@@ -559,6 +587,23 @@ if(x + p.w < -200 || x > 1000) return;
   ctx.fillStyle = "#4cf56b";
   ctx.fillRect(inicioProgresso, 18, larguraProgresso * Math.min(1, p.x / 2460), 12);
   ctx.restore();
+
+  // Aviso temporário (porta aberta/fechada), centralizado no cenário.
+  if (aviso && performance.now() < aviso.ate) {
+    ctx.save();
+    ctx.font = "bold 20px Nunito";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    const largura = Math.min(900, ctx.measureText(aviso.texto).width + 40);
+    ctx.fillStyle = "#061326dd";
+    ctx.fillRect(480 - largura / 2, 70, largura, 40);
+    ctx.strokeStyle = "#ffd84a";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(480 - largura / 2, 70, largura, 40);
+    ctx.fillStyle = "#ffd84a";
+    ctx.fillText(aviso.texto, 480, 91, 880);
+    ctx.restore();
+  }
 }
 
 function desenharJulix(p, camera) {
@@ -646,6 +691,11 @@ function atualizarFisica(delta) {
       abrirPergunta(i);
     }
   });
+  // Portal: só leva à próxima fase depois de responder as 6 perguntas.
+  if (p.x+p.w>PORTAL.x && p.x<PORTAL.x+PORTAL.w && p.y+p.h>PORTAL.y) {
+    if (faseConcluida) { atravessarPortal(); return; }
+    if (!aviso || performance.now() > aviso.ate) mostrarAviso(`A porta está fechada. Responda as ${6 - perguntaAtual} pergunta(s) restantes (blocos ?).`, 2500);
+  }
   mundo.camera=Math.max(0,Math.min(1600,p.x-300));
 }
 

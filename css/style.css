@@ -129,3 +129,13 @@ footer{flex:none;padding:8px;font-size:10px}
 
 .answer-button.selected{background:#1f5f8f;border-color:#ffd84a;box-shadow:0 0 0 2px #ffd84a66}
 .confirm-button{width:100%;margin-top:12px}
+
+.como-jogar{margin-top:clamp(8px,1.8dvh,16px);padding:clamp(6px,1.2dvh,10px) 14px;max-width:470px;border:1px solid #ffffff2e;border-radius:12px;background:#06142899;font-size:clamp(11px,1.9dvh,13.5px);line-height:1.45;color:#d3e2ef}
+.como-jogar strong{display:block;color:var(--green);font-size:11px;letter-spacing:2px;margin-bottom:3px}
+.como-jogar ul{margin:0;padding-left:16px}
+.como-jogar kbd{display:inline-block;padding:0 6px;border:1px solid #6d8aa5;border-bottom-width:2px;border-radius:5px;background:#0b2036;color:#fff;font:700 .9em Nunito,sans-serif}
+@media (max-height:640px){.como-jogar li:nth-child(3){display:none}}
+
+.hero-mascot .como-jogar{position:relative;z-index:1;margin-top:clamp(6px,1.4dvh,12px);width:min(100%,430px);text-align:left}
+.hero-mascot img.julix-retrato{max-height:calc(100% - 215px)}
+@media (max-width:760px){.hero-mascot img.julix-retrato{max-height:230px}}
