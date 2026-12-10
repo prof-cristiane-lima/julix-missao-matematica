@@ -236,7 +236,7 @@ footer{flex:none;padding:8px;font-size:10px}
 
 /* Pergunta em telas muito baixas (celular deitado): compacta e sem sobreposição */
 .question-card .answers{flex:1 0 auto}
-@media (max-height:300px){
+@media (max-height:340px){
   #question-modal .question-card{padding:6px 14px}
   .question-meta{font-size:9px}
   .question-status{margin:3px 0 0}
@@ -248,4 +248,34 @@ footer{flex:none;padding:8px;font-size:10px}
   .answer-button{padding:4px 10px;font-size:13px;min-height:0}
   .question-card .feedback{margin:4px 0 2px;font-size:11px;line-height:1.25}
   .question-card .confirm-button,.question-card #continue-button{margin-top:4px;padding:5px 14px;font-size:13px}
+}
+
+/* Celular em pe, telas pequenas: tela inicial sem rolagem */
+@media (max-width:760px) and (orientation:portrait) and (max-height:900px){
+  .hero-copy .eyebrow,.hero-copy>p:not(.eyebrow):not(.orientacao-celular),.tiny-note{display:none}
+  .hero-screen{padding:14px 16px;gap:8px}
+  .hero-copy h1{font-size:20px;margin:0 0 6px}
+  .hero-copy label{margin:6px 0 3px;font-size:14px}
+  .hero-copy input,.hero-copy select{padding:9px 12px;font-size:15px}
+  .primary-button{margin-top:8px;padding:10px 16px}
+  .hero-mascot img.julix-retrato{max-height:min(110px,15dvh)}
+  .mascot-caption small{display:none}
+}
+/* Controles do jogo em telas muito estreitas */
+@media (max-width:400px){
+  .barra-chao{gap:4px;padding:0 6px}
+  .barra-chao .direcoes-toque,.barra-chao .acoes-chao{gap:4px}
+  .barra-chao button{min-width:36px;padding:0 8px}
+  .barra-chao #hud-lives{padding:2px 6px;gap:2px}
+  .barra-chao .hud-heart{font-size:16px}
+}
+@media (max-width:760px) and (orientation:portrait) and (max-height:600px){
+  .hero-screen{padding:10px 14px;gap:4px}
+  .hero-copy h1{font-size:16px;margin-bottom:2px}
+  .hero-copy label{margin:4px 0 2px;font-size:13px}
+  .hero-copy input,.hero-copy select{padding:7px 10px;font-size:14px}
+  .primary-button{margin-top:6px;padding:8px 14px;font-size:14px}
+  .hero-mascot img.julix-retrato{max-height:min(64px,10dvh)}
+  .mascot-caption{font-size:12px}
+  .hero-copy>.orientacao-celular{margin:0 0 4px;font-size:11px}
 }
