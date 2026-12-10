@@ -190,7 +190,7 @@ function iniciarJogo() {
   }
   const escola = $("player-school");
   if (!escola.reportValidity()) return;
-  jogador = nome.slice(0,10);
+  jogador = nome.slice(0,15);
   escolaJogador = escola.value;
   faseAtual = 0; perguntaAtual = 0; pontos = 0; acertos = 0; erros = 0; dicas = 0; vidas = REGRAS.vidasIniciais;
   jogoFinalizado = false; ultimaPontuacaoEnviada = false; partidaCompleta = false;
@@ -462,7 +462,7 @@ async function salvarPontuacaoOnline() {
     return;
   }
   status.textContent = "Enviando resultado para o ranking online...";
-  const { error } = await supabaseClient.from("ranking").insert([{
+  const registro = {
     player_name: jogador,
     school: escolaJogador,
     score: pontos,
@@ -470,18 +470,43 @@ async function salvarPontuacaoOnline() {
     wrong_answers: erros,
     hints_used: dicas,
     completed: partidaCompleta
-  }]);
+  };
+  const { error } = await supabaseClient.from("ranking").insert([registro]);
   if (error) {
     console.error(error);
-    status.textContent = error.code === "PGRST204"
-      ? "Atualize a tabela do ranking rodando database/ranking.sql no Supabase."
-      : "Não foi possível salvar online. Verifique a conexão e as configurações do Supabase.";
+    if (erroDeConexao(error)) {
+      guardarPendente(registro);
+      status.textContent = "Sem conexão com a internet. O resultado foi guardado neste aparelho e será enviado quando a conexão voltar.";
+    } else {
+      status.textContent = error.code === "PGRST204"
+        ? "Atualize a tabela do ranking rodando database/ranking.sql no Supabase."
+        : "Não foi possível salvar online. Verifique a conexão e as configurações do Supabase.";
+    }
     status.className = "status-line bad";
   } else {
     status.textContent = "✅ Resultado salvo no ranking online!";
     status.className = "status-line good";
   }
 }
+
+// Resultados que não puderam ser enviados por falta de internet ficam guardados e são reenviados depois.
+function erroDeConexao(error) {
+  return !navigator.onLine || /fetch|network|failed to|load failed/i.test(error.message || "");
+}
+function lerPendentes() {
+  try { return JSON.parse(localStorage.getItem("julixPendentes")) || []; } catch (e) { return []; }
+}
+function guardarPendente(registro) {
+  try { localStorage.setItem("julixPendentes", JSON.stringify([...lerPendentes(), registro].slice(-20))); } catch (e) {}
+}
+async function enviarPendentes() {
+  const pendentes = lerPendentes();
+  if (!supabaseClient || !pendentes.length || !navigator.onLine) return;
+  const { error } = await supabaseClient.from("ranking").insert(pendentes);
+  if (!error) { try { localStorage.removeItem("julixPendentes"); } catch (e) {} }
+}
+window.addEventListener("online", enviarPendentes);
+enviarPendentes();
 
 // Consulta e apresenta os resultados do ranking online.
 async function carregarRanking() {
@@ -507,7 +532,7 @@ async function carregarRanking() {
     console.error(error);
     status.textContent = error.code === "42703"
       ? "Atualize a tabela do ranking rodando database/ranking.sql no Supabase."
-      : "Erro ao consultar o ranking. Confira as políticas e a conexão.";
+      : (erroDeConexao(error) ? "Sem conexão com a internet. Conecte-se para ver o ranking." : "Erro ao consultar o ranking. Confira as políticas e a conexão.");
     corpo.innerHTML = '<tr><td colspan="8">Não foi possível carregar.</td></tr>';
     return;
   }
@@ -733,6 +758,9 @@ function pausar() {
   if (pausado) limparToques();
   $("pause-overlay").classList.toggle("hidden",!pausado);
   $("pause-button").textContent = pausado ? "Continuar" : "Pausar";
+  // A música da fase para junto com o jogo e volta ao continuar.
+  if (pausado) musicaFundo.pause();
+  else musicaFundo.play().catch(() => {});
 }
 function reiniciar() {
   $("player-name").value = jogador;
@@ -786,6 +814,12 @@ window.addEventListener("blur", () => {
 });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) limparToques();
+});
+// Avisa antes de fechar/recarregar a página no meio de uma partida (a pontuação só é salva no fim).
+window.addEventListener("beforeunload", evento => {
+  if ($("game-screen").classList.contains("hidden") || jogoFinalizado) return;
+  evento.preventDefault();
+  evento.returnValue = "";
 });
 document.addEventListener("click", tocarMusicaInicial);
 document.addEventListener("keydown", tocarMusicaInicial);

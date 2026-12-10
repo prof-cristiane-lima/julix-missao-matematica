@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Júlia Adventure | Missão Matemática</title>
   <link rel="stylesheet" href="css/style.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/vendor/supabase.js"></script>
 </head>
 <body>
   <main class="app-shell">
@@ -21,7 +21,7 @@
         <p>Explore quatro mundos, supere desafios e mostre tudo o que você aprendeu na Matemática!</p>
         <p class="orientacao-celular">Vire a tela para melhor experiência.</p>
         <label for="player-name">Digite seu nome para começar</label>
-        <input id="player-name" maxlength="10" placeholder="Ex.: Ana Clara" autocomplete="off">
+        <input id="player-name" maxlength="15" placeholder="Ex.: Ana Clara" autocomplete="off">
         <label for="player-school">Qual é a sua escola?</label>
         <select id="player-school" required>
           <option value="" disabled selected>Selecione uma opção</option>

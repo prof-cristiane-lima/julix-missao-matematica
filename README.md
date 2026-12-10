@@ -42,6 +42,8 @@ css/style.css       visual
 js/game.js          lógica (movimento, fases, perguntas, pontuação, ranking)
 js/questions.js     banco de perguntas (4 fases x 4 rodadas x 6)
 js/config.js        conexão com o Supabase
+js/vendor/          biblioteca do Supabase (cópia local, funciona sem CDN)
+assets/fonts/       fontes Nunito e Press Start 2P (cópia local)
 database/ranking.sql  script SQL do ranking (rodar no Supabase)
 assets/img/         cenários, mascote e sprites do Julix
 assets/audio/       músicas e efeitos sonoros
