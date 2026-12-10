@@ -14,6 +14,7 @@ O jogador controla o mascote Julix por quatro fases (floresta, laboratório, cid
 - Moeda: +10 pontos
 - Dica: −50 pontos
 - Erro ou tempo esgotado: perde meio coração (começa com 3 vidas)
+- A cada 3 acertos na mesma fase: ganha meio coração (máximo de 3 corações)
 
 ## Como rodar
 

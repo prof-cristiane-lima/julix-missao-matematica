@@ -65,6 +65,8 @@ const REGRAS = {
   pontosPorMoeda: 10,         // pontos recebidos ao coletar uma moeda
   custoDaDica: 50,            // pontos descontados ao pedir uma dica
   vidasIniciais: 3,
+  acertosParaVida: 3,         // a cada N acertos na mesma fase, ganha meio coração
+  vidaBonus: 0.5,
   perdaDeVida: 0.5,
   segundosPorFase: [30, 30, 60, 60]
 };
@@ -101,6 +103,7 @@ let respostaSelecionada = null;
 let instrucoesAbertas = false; // janela "Como jogar" aberta: o jogo espera
 let faseConcluida = false; // as 6 perguntas foram respondidas: a porta está aberta
 let aviso = null;
+let acertosNaFase = 0; // acertos da fase atual (para ganhar vida extra)
 let rodadaPartida = 0; // 0 a 3: qual das 4 rodadas de questões esta partida usa
 let perguntaEmbaralhada = null;
 let tempoRestante = 0;
@@ -227,6 +230,7 @@ function carregarFase() {
   perguntaEmbaralhada = null;
   mundo.camera = 0;
   faseConcluida = false;
+  acertosNaFase = 0;
   aviso = null;
   mundo.player = {x:70,y:300,w:42,h:54,vx:0,vy:0,noChao:false,direcao:1,tempoCorrida:0};
   mundo.plataformas = [
@@ -371,7 +375,17 @@ function responder(indice, tempoEsgotado = false) {
   if (!tempoEsgotado && indice === p.correct) {
     acertos++;
     pontos += REGRAS.pontosRespostaCorreta;
-    $("question-feedback").textContent = "Muito bem! Você acertou e ganhou +100 pontos." + (dicaUsadaNestaPergunta ? " A dica ajudou na sua missão!" : "");
+    acertosNaFase++;
+    let extra = "";
+    if (acertosNaFase % REGRAS.acertosParaVida === 0) {
+      if (vidas < REGRAS.vidasIniciais) {
+        vidas = Math.min(REGRAS.vidasIniciais, vidas + REGRAS.vidaBonus);
+        extra = " ❤️ Bônus: você ganhou meio coração!";
+      } else {
+        extra = " ❤️ Bônus de vida, mas seus corações já estão cheios!";
+      }
+    }
+    $("question-feedback").textContent = "Muito bem! Você acertou e ganhou +100 pontos." + (dicaUsadaNestaPergunta ? " A dica ajudou na sua missão!" : "") + extra;
     $("question-feedback").className = "feedback good";
   } else {
     erros++;
