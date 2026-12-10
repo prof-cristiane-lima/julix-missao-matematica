@@ -149,3 +149,5 @@ footer{flex:none;padding:8px;font-size:10px}
 .howto-card kbd{display:inline-block;padding:0 6px;border:1px solid #6d8aa5;border-bottom-width:2px;border-radius:5px;background:#0b2036;color:#fff;font:700 .9em Nunito,sans-serif}
 .hero-mascot img.julix-retrato{max-height:calc(100% - 70px)}
 @media (max-width:760px){.hero-mascot img.julix-retrato{max-height:230px}}
+
+.medalha{display:inline-block;width:1.7em}
