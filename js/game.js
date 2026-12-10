@@ -543,7 +543,7 @@ async function carregarRanking() {
   }
   corpo.innerHTML = data.map((item,i)=>{
     const dataFormatada = new Date(item.created_at).toLocaleDateString("pt-BR");
-    return `<tr><td><span class="medalha">${["🥇","🥈","🥉"][i] || ""}</span>${i+1}</td><td>${escaparHTML(item.player_name)}</td><td>${escaparHTML(item.school || "—")}</td><td>${item.score}</td><td>${item.correct_answers}</td><td>${item.hints_used}</td><td>${dataFormatada}</td><td>${item.completed ? "Concluiu" : "Game Over"}</td></tr>`;
+    return `<tr><td><span class="medalha">${["🥇","🥈","🥉"][i] || ""}</span>${i+1}</td><td>${escaparHTML(item.player_name)}</td><td>${escaparHTML(item.school || "—")}</td><td>${item.score}</td><td>${item.correct_answers}</td><td>${item.hints_used}</td><td>${dataFormatada}</td><td>${item.completed ? "Missão cumprida!" : "Game Over"}</td></tr>`;
   }).join("");
 }
 
