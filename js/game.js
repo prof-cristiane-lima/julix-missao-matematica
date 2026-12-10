@@ -180,25 +180,6 @@ function fecharInstrucoes() {
 }
 $("howto-button").addEventListener("click", fecharInstrucoes);
 
-// Animação do Julix na tela inicial: fica parado ~3,5 s, acena e sorri (~1,5 s) e volta ao repouso.
-// Ciclo completo de cerca de 5 s. Os quadros 1 a 8 vêm de assets/img/julix/tchau_N.png.
-(function animarJulixInicial() {
-  const imagem = $("hero-mascot-image");
-  const quadros = Array.from({ length: 8 }, (_, i) => `assets/img/julix/tchau_${i + 1}.png`);
-  quadros.forEach(caminho => { new Image().src = caminho; }); // pré-carrega para não piscar
-  // [quadro, duração em ms]: levanta o braço, acena sorrindo e abaixa.
-  const sequencia = [[2,140],[3,160],[4,180],[5,180],[4,180],[5,180],[3,160],[6,150],[7,140],[8,0]];
-  const REPOUSO = 3500;
-  function acenar(i = 0) {
-    if (i >= sequencia.length) { imagem.src = quadros[0]; setTimeout(acenar, REPOUSO); return; }
-    const [quadro, ms] = sequencia[i];
-    imagem.src = quadros[quadro - 1];
-    if (i === sequencia.length - 1) { setTimeout(() => acenar(i + 1), 120); return; }
-    setTimeout(() => acenar(i + 1), ms);
-  }
-  setTimeout(acenar, 2000);
-})();
-
 // Inicializa uma nova partida e zera os dados.
 function iniciarJogo() {
   const nome = $("player-name").value.trim();
