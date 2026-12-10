@@ -199,3 +199,53 @@ footer{flex:none;padding:8px;font-size:10px}
   .hero-mascot img.julix-retrato{max-height:calc(100% - 40px)}
   .mascot-caption{font-size:14px}.mascot-caption small{display:none}
 }
+
+/* ===== Celular deitado de qualquer largura (altura muito pequena) ===== */
+@media (orientation:landscape) and (max-height:460px){
+  .app-shell{padding:6px 12px 0}
+  .topbar{padding:0 4px 4px}
+  .brand-mark{width:28px;height:28px;font-size:16px;border-radius:9px}
+  .brand strong{font-size:13px}.brand small{font-size:8px}
+  .topbar .ghost-button{padding:5px 10px;font-size:13px}
+  .screen{margin-top:6px}
+  footer{display:none}
+  .hero-screen{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:10px;padding:8px 4%}
+  .hero-copy,.hero-mascot{flex:none}
+  .eyebrow,.hero-copy>p:not(.eyebrow),.tiny-note,.hero-copy>.orientacao-celular{display:none}
+  .hero-copy h1{font-size:clamp(13px,5dvh,22px);margin:0 0 4px;line-height:1.35}
+  .hero-copy label{margin:5px 0 2px;font-size:12px}
+  .hero-copy input,.hero-copy select{padding:6px 10px;font-size:14px;width:min(100%,420px)}
+  .primary-button{margin-top:6px;padding:7px 16px;font-size:14px}
+  .hero-mascot{height:100%;min-height:0;padding:0}
+  .hero-mascot img.julix-retrato{max-height:calc(100% - 26px);max-width:100%;width:auto}
+  .mascot-caption{font-size:13px;margin-top:2px}.mascot-caption small{display:none}
+  .glow{width:min(220px,60dvh);height:min(220px,60dvh)}
+}
+@media (orientation:landscape) and (max-height:300px){
+  .hero-copy h1 br{display:none}
+  .hero-copy h1 span{margin-left:.6em}
+  .hero-copy h1{font-size:12px;margin-bottom:2px}
+  .hero-copy label{margin:3px 0 1px;font-size:11px}
+  .hero-copy input,.hero-copy select{padding:4px 10px;font-size:13px}
+  .primary-button{margin-top:5px;padding:5px 14px;font-size:13px}
+}
+
+/* Controles do jogo nunca ficam cortados em telas muito baixas */
+.barra-chao{height:max(calc(100cqh * 70 / 540),46px)}
+.barra-chao button{min-height:38px}
+
+/* Pergunta em telas muito baixas (celular deitado): compacta e sem sobreposição */
+.question-card .answers{flex:1 0 auto}
+@media (max-height:300px){
+  #question-modal .question-card{padding:6px 14px}
+  .question-meta{font-size:9px}
+  .question-status{margin:3px 0 0}
+  .difficulty-badge,.question-timer{padding:3px 10px;font-size:11px}
+  .question-card h2{font-size:15px;margin:4px 0}
+  .hint-button{padding:5px 10px;font-size:12px;margin:2px 0 4px}
+  .hint-box{padding:5px 10px;font-size:12px;margin:2px 0}
+  .question-card .answers{gap:5px;grid-auto-rows:auto}
+  .answer-button{padding:4px 10px;font-size:13px;min-height:0}
+  .question-card .feedback{margin:4px 0 2px;font-size:11px;line-height:1.25}
+  .question-card .confirm-button,.question-card #continue-button{margin-top:4px;padding:5px 14px;font-size:13px}
+}
