@@ -785,6 +785,7 @@ function reiniciar() {
 $("start-button").addEventListener("click",iniciarJogo);
 $("player-name").addEventListener("keydown",e=>{if(e.key==="Enter")iniciarJogo();});
 $("show-ranking-top").addEventListener("click",carregarRanking);
+$("show-ranking-home").addEventListener("click",carregarRanking);
 $("close-ranking").addEventListener("click",()=>mostrarTela("home-screen"));
 $("refresh-ranking").addEventListener("click",carregarRanking);
 $("hint-button").addEventListener("click",pedirDica);
