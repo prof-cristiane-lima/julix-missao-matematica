@@ -151,3 +151,51 @@ footer{flex:none;padding:8px;font-size:10px}
 @media (max-width:760px){.hero-mascot img.julix-retrato{max-height:230px}}
 
 .medalha{display:inline-block;width:1.7em}
+
+/* ===== Celular: tela inicial empilhada sem sobreposição ===== */
+@media (max-width:760px){
+  .hero-screen{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px}
+  .hero-copy,.hero-mascot{flex:none}
+  .hero-mascot{height:auto;min-height:0;padding:4px 0 10px}
+  .hero-mascot img.julix-retrato{max-height:min(150px,19dvh);max-width:70%;width:auto}
+  .glow{width:200px;height:200px}
+}
+
+/* ===== Pergunta ocupa a tela inteira em celulares e telas pequenas ===== */
+@media (max-width:760px), (max-height:520px){
+  #question-modal{padding:0;place-items:stretch}
+  #question-modal .question-card{
+    width:100%;max-width:none;height:100dvh;max-height:100dvh;
+    border:0;border-radius:0;padding:12px clamp(14px,4vw,28px);
+    display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none;
+  }
+  #question-modal .question-card::-webkit-scrollbar{display:none}
+  .question-card h2{font-size:clamp(18px,4.2dvh,30px);margin:10px 0}
+  .question-status{margin:8px 0 2px}
+  .hint-button{margin:2px 0 8px}
+  .question-card .answers{flex:1 1 auto;min-height:0;align-content:stretch;grid-auto-rows:1fr}
+  .answer-button{display:flex;align-items:center;font-size:clamp(15px,3.4dvh,20px);padding:8px 14px}
+  .question-card .feedback{min-height:0;margin:8px 0 4px;font-size:clamp(12px,2.6dvh,15px)}
+  .question-card .confirm-button,.question-card #continue-button{flex:none;margin-top:8px}
+}
+@media (max-width:760px) and (min-height:521px){
+  .question-card .answers{grid-template-columns:1fr}
+}
+
+/* ===== Celular deitado (pouca altura): tela inicial compacta ===== */
+@media (min-width:761px) and (max-height:460px){
+  .app-shell{padding:6px 16px 0}
+  .topbar{padding:0 4px 6px}
+  .brand-mark{width:30px;height:30px;font-size:18px}
+  .topbar .ghost-button{padding:6px 12px}
+  .screen{margin-top:8px}
+  footer{display:none}
+  .hero-screen{padding:10px 4%;gap:10px}
+  .hero-copy h1{font-size:clamp(14px,5dvh,22px);margin:2px 0 6px;line-height:1.35}
+  .hero-copy>p:not(.eyebrow){display:none}
+  .hero-copy label{margin:6px 0 3px;font-size:13px}
+  .hero-copy input,.hero-copy select{padding:7px 12px;font-size:14px}
+  .primary-button{margin-top:8px;padding:8px 16px}
+  .hero-mascot img.julix-retrato{max-height:calc(100% - 40px)}
+  .mascot-caption{font-size:14px}.mascot-caption small{display:none}
+}
